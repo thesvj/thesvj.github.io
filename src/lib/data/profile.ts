@@ -9,10 +9,6 @@ export const news = [
 		text: 'Received the CODS 2026 Student Travel Grant (ACM IKDD, Gandhinagar, Dec 2026).'
 	},
 	{
-		date: 'Oct 2026',
-		text: "Submitted 'Chance Is Not Blindness', a revision of 'Temporal Fidelity', for review."
-	},
-	{
 		date: 'Sep 2026',
 		text: 'Received the Best TA Award at IIIT-Delhi for Information Integration and Applications (CSE656), Monsoon 2025, presented at the Institute Foundation Day on 8 September.'
 	},
@@ -27,10 +23,6 @@ export const news = [
 	{
 		date: 'Jun 2026',
 		text: 'Attended ACM SIGMOD/PODS 2026 in Bangalore as a student volunteer, 31 May–5 June.'
-	},
-	{
-		date: 'May 2026',
-		text: "Submitted 'Temporal Fidelity: Probing the Temporal Resolution of Video-Language Models' to ARR."
 	},
 	{
 		date: 'Jul 2025',
@@ -111,9 +103,5 @@ export const service = [
 	{
 		role: 'Head Teaching Assistant',
 		details: 'Information Integration and Applications (CSE656), IIIT-Delhi, Monsoon 2025 and Monsoon 2026'
-	},
-	{
-		role: 'Mentor',
-		details: 'Helping undergraduate students on deep learning and vision projects at IIIT-Delhi'
 	}
 ];

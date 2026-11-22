@@ -107,33 +107,38 @@
 </svelte:head>
 
 <div class="home-shell">
-	<section class="intro container">
+	<section class="intro container" id="about" style="scroll-margin-top: 88px;">
 		<div class="profile-rail">
-			<img class="portrait" src="/profile_avatar.jpg" alt="Sai Varun Jamalpoor portrait" />
+			<img
+				class="portrait"
+				src="/profile_avatar.jpg"
+				alt="Sai Varun Jamalpoor portrait"
+				width="220"
+				height="220"
+			/>
 			<div class="contact-block">
 				<p class="section-kicker">Contact</p>
 				<p class="contact-line"><a href="mailto:{email}">{email}</a></p>
-				<p class="contact-line">
-					<a href="https://github.com/thesvj" target="_blank" rel="noreferrer noopener">GitHub</a>
-				</p>
-				<p class="contact-line">
-					<a href={scholar} target="_blank" rel="noreferrer noopener">Google Scholar</a>
-				</p>
-				<p class="contact-line">
-					<a href={orcid} target="_blank" rel="noreferrer noopener">ORCID</a>
-				</p>
-				<p class="contact-line">
-					<a href="https://x.com/saij_029" target="_blank" rel="noreferrer noopener">X</a>
-				</p>
-				<p class="contact-line">
-					<a
-						href="https://www.linkedin.com/in/sai-varun-jamalpoor-1020b1285/"
-						target="_blank"
-						rel="noreferrer noopener"
-					>
-						LinkedIn
-					</a>
-				</p>
+				<ul class="profile-links">
+					<li><a href="/cv.pdf" target="_blank" rel="noreferrer noopener">CV</a></li>
+					<li>
+						<a href={scholar} target="_blank" rel="noreferrer noopener">Scholar</a>
+					</li>
+					<li>
+						<a href="https://github.com/thesvj" target="_blank" rel="noreferrer noopener">GitHub</a>
+					</li>
+					<li><a href={orcid} target="_blank" rel="noreferrer noopener">ORCID</a></li>
+					<li>
+						<a
+							href="https://www.linkedin.com/in/sai-varun-jamalpoor-1020b1285/"
+							target="_blank"
+							rel="noreferrer noopener">LinkedIn</a
+						>
+					</li>
+					<li>
+						<a href="https://x.com/saij_029" target="_blank" rel="noreferrer noopener">X</a>
+					</li>
+				</ul>
 			</div>
 		</div>
 
@@ -162,74 +167,65 @@
 		</div>
 	</section>
 
-	<section class="container section-block" id="about" style="scroll-margin-top: 88px;">
-		<div class="section-head">
-			<h2>About</h2>
-		</div>
-		<p>
-			I am a PhD student in Computer Science at IIIT-Delhi. I am currently studying the
-			interpretability of vision models. I also study video generative models: how to make them
-			efficient, and how video models reason about time.
-		</p>
-	</section>
-
 	<section class="container section-block" id="research" style="scroll-margin-top: 88px;">
 		<div class="section-head">
 			<h2>Publications</h2>
 		</div>
-
-		<div class="publication-list">
-			{#each publications as pub (pub.title)}
-				<article class="publication">
-					<div class="publication-meta">
-						<span>{pub.venue}</span>
-						<span class="status" class:review={pub.status === 'under-review'}>
-							{pub.status === 'published' ? 'Published' : 'Under review'} · {pub.year}
-						</span>
-					</div>
-					<h3>{pub.title}</h3>
-					<p class="authors">{@html formatAuthors(pub.authors)}</p>
-					<p class="summary-text">{pub.tldr}</p>
-					{#if pub.contribution}
-						<p class="summary-text"><em>My part:</em> {pub.contribution}</p>
-					{/if}
-					{#if pub.links.paper || pub.links.code || pub.links.project || pub.bibtex}
-						<div class="inline-links">
-							{#if pub.links.paper}
-								<a href={pub.links.paper} target="_blank" rel="noreferrer noopener">Paper</a>
-							{/if}
-							{#if pub.links.code}
-								<a href={pub.links.code} target="_blank" rel="noreferrer noopener">Code</a>
-							{/if}
-							{#if pub.links.project}
-								<a href={pub.links.project}>Project</a>
-							{/if}
-							{#if pub.bibtex}
+		<div class="section-body">
+	
+			<div class="publication-list">
+				{#each publications as pub (pub.title)}
+					<article class="publication">
+						<div class="publication-meta">
+							<span>{pub.venue}</span>
+							<span class="status" class:review={pub.status === 'under-review'}>
+								{pub.status === 'published' ? 'Published' : 'Under review'} · {pub.year}
+							</span>
+						</div>
+						<h3>{pub.title}</h3>
+						<p class="authors">{@html formatAuthors(pub.authors)}</p>
+						<p class="summary-text">{pub.tldr}</p>
+						{#if pub.contribution}
+							<p class="summary-text"><em>My part:</em> {pub.contribution}</p>
+						{/if}
+						{#if pub.links.paper || pub.links.code || pub.links.project || pub.bibtex}
+							<div class="inline-links">
+								{#if pub.links.paper}
+									<a href={pub.links.paper} target="_blank" rel="noreferrer noopener">Paper</a>
+								{/if}
+								{#if pub.links.code}
+									<a href={pub.links.code} target="_blank" rel="noreferrer noopener">Code</a>
+								{/if}
+								{#if pub.links.project}
+									<a href={pub.links.project}>Project</a>
+								{/if}
+								{#if pub.bibtex}
+									<button
+										type="button"
+										class="link-button"
+										aria-expanded={openBib === pub.title}
+										onclick={() => (openBib = openBib === pub.title ? null : pub.title)}
+									>
+										BibTeX
+									</button>
+								{/if}
+							</div>
+						{/if}
+						{#if pub.bibtex && openBib === pub.title}
+							<div class="bibtex">
 								<button
 									type="button"
-									class="link-button"
-									aria-expanded={openBib === pub.title}
-									onclick={() => (openBib = openBib === pub.title ? null : pub.title)}
+									class="link-button copy"
+									onclick={() => copyBib(pub.title, pub.bibtex ?? '')}
 								>
-									BibTeX
+									{copiedBib === pub.title ? 'Copied' : 'Copy'}
 								</button>
-							{/if}
-						</div>
-					{/if}
-					{#if pub.bibtex && openBib === pub.title}
-						<div class="bibtex">
-							<button
-								type="button"
-								class="link-button copy"
-								onclick={() => copyBib(pub.title, pub.bibtex ?? '')}
-							>
-								{copiedBib === pub.title ? 'Copied' : 'Copy'}
-							</button>
-							<pre>{pub.bibtex}</pre>
-						</div>
-					{/if}
-				</article>
-			{/each}
+								<pre>{pub.bibtex}</pre>
+							</div>
+						{/if}
+					</article>
+				{/each}
+			</div>
 		</div>
 	</section>
 
@@ -237,47 +233,53 @@
 		<div class="section-head">
 			<h2>Recent Updates</h2>
 		</div>
-		<ul class="update-list">
-			{#each news as item}
-				<li>
-					<span class="update-date">{item.date}</span>
-					<span class="update-text">{item.text}</span>
-				</li>
-			{/each}
-		</ul>
+		<div class="section-body">
+			<ul class="row-list">
+				{#each news as item}
+					<li>
+						<span class="row-label">{item.date}</span>
+						<span class="row-text">{item.text}</span>
+					</li>
+				{/each}
+			</ul>
+		</div>
 	</section>
 
-	<section class="container section-block">
+	<section class="container section-block" id="teaching" style="scroll-margin-top: 88px;">
 		<div class="section-head">
 			<h2>Teaching and Service</h2>
 		</div>
-		<ul class="simple-list">
-			{#each service as item}
-				<li>
-					<strong>{item.role}:</strong>
-					{item.details}
-				</li>
-			{/each}
-		</ul>
+		<div class="section-body">
+			<ul class="row-list">
+				{#each service as item}
+					<li>
+						<span class="row-label">{item.role}</span>
+						<span class="row-text">{item.details}</span>
+					</li>
+				{/each}
+			</ul>
+		</div>
 	</section>
 
 	<section class="container section-block" id="education" style="scroll-margin-top: 88px;">
 		<div class="section-head">
 			<h2>Education</h2>
 		</div>
-		<div class="education-list">
-			{#each education as item}
-				<article class="education-item">
-					<div class="education-head">
-						<div>
-							<h3>{item.institution}</h3>
-							<p>{item.degree}</p>
+		<div class="section-body">
+			<div class="education-list">
+				{#each education as item}
+					<article class="education-item">
+						<div class="education-head">
+							<div>
+								<h3>{item.institution}</h3>
+								<p>{item.degree}</p>
+							</div>
+							<span>{item.period}</span>
 						</div>
-						<span>{item.period}</span>
-					</div>
-					<p>{item.description}</p>
-				</article>
-			{/each}
+						<p>{item.description}</p>
+					</article>
+				{/each}
+			</div>
 		</div>
 	</section>
 </div>
@@ -302,6 +304,7 @@
 
 	.portrait {
 		width: 100%;
+		height: auto;
 		aspect-ratio: 1;
 		object-fit: cover;
 		border: 1px solid var(--border);
@@ -317,7 +320,6 @@
 	.section-kicker,
 	.eyebrow,
 	.publication-meta,
-	.update-date,
 	.education-item span,
 	dt {
 		font-family: var(--mono);
@@ -377,8 +379,7 @@
 	}
 
 	.section-block p,
-	.simple-list,
-	.update-text,
+	.row-text,
 	.education-item p,
 	.authors,
 	.summary-text {
@@ -387,18 +388,29 @@
 	}
 
 	.section-block {
+		display: grid;
+		grid-template-columns: 220px minmax(0, 1fr);
+		gap: 2rem;
 		padding-top: 2.25rem;
-		margin-top: 2rem;
-		border-top: 1px solid var(--border);
+		margin-top: 2.25rem;
+		/* divider inset to the content edges, not the container padding */
+		background: linear-gradient(var(--border), var(--border)) top center / calc(100% - 4rem) 1px
+			no-repeat;
 	}
 
-	.section-head {
-		margin-bottom: 0.85rem;
+	.identity {
+		max-width: 760px;
+	}
+
+	.section-body {
+		max-width: 760px;
 	}
 
 	.section-head h2 {
+		position: sticky;
+		top: 84px;
 		font-family: var(--serif);
-		font-size: 1.55rem;
+		font-size: 1.35rem;
 		line-height: 1.2;
 		letter-spacing: -0.02em;
 		color: var(--text-primary);
@@ -409,8 +421,9 @@
 		gap: 2.25rem;
 	}
 
-	.publication {
-		max-width: 74ch;
+	.publication + .publication {
+		padding-top: 2.25rem;
+		border-top: 1px solid var(--border);
 	}
 
 	.status {
@@ -426,15 +439,13 @@
 		display: flex;
 		justify-content: space-between;
 		gap: 1rem;
-		padding-bottom: 0.4rem;
-		border-bottom: 1px solid var(--border);
-		margin-bottom: 0.9rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.publication h3 {
 		font-family: var(--serif);
-		font-size: 1.5rem;
-		line-height: 1.25;
+		font-size: 1.2rem;
+		line-height: 1.35;
 		letter-spacing: -0.02em;
 		color: var(--text-primary);
 	}
@@ -446,7 +457,6 @@
 
 	.summary-text {
 		margin: 0.75rem 0 0;
-		max-width: 70ch;
 	}
 
 	.inline-links {
@@ -513,31 +523,32 @@
 		color: var(--accent-teal);
 	}
 
-	.simple-list,
-	.update-list {
-		margin: 0;
-		padding-left: 1.1rem;
-	}
-
-	.simple-list li + li,
-	.update-list li + li {
-		margin-top: 0.5rem;
-	}
-
-	.update-list {
+	.row-list {
 		list-style: none;
-		padding-left: 0;
 		display: grid;
-		gap: 0.9rem;
-		max-width: 76ch;
 	}
 
-	.update-list li {
+	.row-list li {
 		display: grid;
-		grid-template-columns: 90px minmax(0, 1fr);
+		grid-template-columns: 9.5rem minmax(0, 1fr);
 		gap: 1rem;
-		padding-top: 0.75rem;
+		padding: 0.7rem 0;
 		border-top: 1px solid var(--border);
+	}
+
+	.row-list li:first-child {
+		border-top: none;
+		padding-top: 0.1rem;
+	}
+
+	.row-label {
+		font-family: var(--mono);
+		font-size: 11px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+		padding-top: 0.3rem;
+		line-height: 1.5;
 	}
 
 	.education-list {
@@ -545,8 +556,8 @@
 		gap: 1rem;
 	}
 
-	.education-item {
-		padding-top: 0.85rem;
+	.education-item + .education-item {
+		padding-top: 1rem;
 		border-top: 1px solid var(--border);
 	}
 
@@ -572,6 +583,28 @@
 	.contact-line {
 		margin: 0.35rem 0 0;
 		color: var(--text-secondary);
+		overflow-wrap: anywhere;
+	}
+
+	.profile-links {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 0.9rem;
+		margin-top: 0.6rem;
+		font-family: var(--mono);
+		font-size: 12px;
+		letter-spacing: 0.04em;
+	}
+
+	.profile-links a {
+		color: var(--text-primary);
+		border-bottom: 1px solid var(--border-hover);
+	}
+
+	.profile-links a:hover {
+		color: var(--accent-teal);
+		border-bottom-color: var(--accent-teal);
 	}
 
 	@media (max-width: 900px) {
@@ -580,7 +613,25 @@
 		}
 
 		.profile-rail {
-			max-width: 280px;
+			order: 2;
+			grid-template-columns: 112px minmax(0, 1fr);
+			align-items: start;
+			gap: 1.25rem;
+			max-width: 520px;
+		}
+
+		.contact-block {
+			border-top: none;
+			padding-top: 0;
+		}
+
+		.section-block {
+			grid-template-columns: 1fr;
+			gap: 0.9rem;
+		}
+
+		.section-head h2 {
+			position: static;
 		}
 	}
 
@@ -589,8 +640,12 @@
 			padding-top: 1rem;
 		}
 
+		.section-block {
+			background-size: calc(100% - 2.5rem) 1px;
+		}
+
 		.fact-list div,
-		.update-list li {
+		.row-list li {
 			grid-template-columns: 1fr;
 			gap: 0.25rem;
 		}
