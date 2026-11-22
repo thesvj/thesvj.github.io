@@ -15,7 +15,7 @@
 		{ label: 'About', href: '/#about' },
 		{ label: 'Publications', href: '/#research' },
 		{ label: 'News', href: '/#updates' },
-		{ label: 'Timelines', href: '/timelines/' }
+		{ label: 'Paper Timelines', href: '/timelines/' }
 	];
 
 	onMount(() => {

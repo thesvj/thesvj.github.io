@@ -23,7 +23,7 @@
 			(advisor) =>
 				`<a href="${advisor.url}" target="_blank" rel="noreferrer noopener">${advisor.name}</a>`
 		)
-		.join(', ');
+		.join(' and ');
 
 	function formatAuthors(authorsStr: string) {
 		return authorsStr
@@ -37,6 +37,23 @@
 			})
 			.join(', ');
 	}
+
+	const kindLabel = {
+		award: 'Award',
+		paper: 'Paper',
+		service: 'Service',
+		milestone: 'Milestone'
+	} as const;
+
+	// Group news by year, keeping the order given in profile.ts (newest first).
+	const newsByYear = news.reduce<{ year: string; items: typeof news }[]>((groups, item) => {
+		const [month, year] = item.date.split(' ');
+		const entry = { ...item, date: month };
+		const last = groups.at(-1);
+		if (last && last.year === year) last.items.push(entry);
+		else groups.push({ year, items: [entry] });
+		return groups;
+	}, []);
 
 	const canonicalName = 'Sai Varun Jamalpoor';
 	const surnames = ['Jamalpoor', 'Jamalpur'];
@@ -66,7 +83,7 @@
 		alternateName: nameVariants,
 		url: 'https://thesvj.github.io',
 		image: 'https://thesvj.github.io/profile_avatar.jpg',
-		jobTitle: 'PhD Scholar',
+		jobTitle: 'PhD Student',
 		affiliation: {
 			'@type': 'CollegeOrUniversity',
 			name: 'IIIT-Delhi',
@@ -85,23 +102,23 @@
 </script>
 
 <svelte:head>
-	<title>Sai Varun Jamalpoor | PhD Scholar at IIIT-Delhi</title>
+	<title>Sai Varun Jamalpoor | PhD Student at IIIT-Delhi</title>
 	<link rel="canonical" href="https://thesvj.github.io/" />
 	<meta
 		name="description"
-		content="Sai Varun Jamalpoor is a PhD Scholar at IIIT-Delhi working on interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models."
+		content="Sai Varun Jamalpoor is a PhD Student at IIIT-Delhi working on interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models."
 	/>
-	<meta property="og:title" content="Sai Varun Jamalpoor | PhD Scholar at IIIT-Delhi" />
+	<meta property="og:title" content="Sai Varun Jamalpoor | PhD Student at IIIT-Delhi" />
 	<meta
 		property="og:description"
-		content="PhD Scholar at IIIT-Delhi working on interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models."
+		content="PhD Student at IIIT-Delhi working on interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models."
 	/>
 	<meta property="og:url" content="https://thesvj.github.io/" />
 	<meta property="og:type" content="profile" />
-	<meta name="twitter:title" content="Sai Varun Jamalpoor | PhD Scholar at IIIT-Delhi" />
+	<meta name="twitter:title" content="Sai Varun Jamalpoor | PhD Student at IIIT-Delhi" />
 	<meta
 		name="twitter:description"
-		content="PhD Scholar at IIIT-Delhi working on interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models."
+		content="PhD Student at IIIT-Delhi working on interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models."
 	/>
 	{@html jsonLdScript}
 </svelte:head>
@@ -143,21 +160,18 @@
 		</div>
 
 		<div class="identity">
-			<p class="eyebrow">PhD Scholar, Computer Science, IIIT-Delhi</p>
+			<p class="eyebrow">PhD Student, Computer Science, IIIT-Delhi</p>
 			<h1>Sai Varun Jamalpoor</h1>
 			<p class="summary">
-				I am currently studying the interpretability of vision models. I also study video generative
-				models: how to make them efficient, and how video models reason about time.
+				I am a PhD student in Computer Science at IIIT-Delhi, advised by {@html advisorLinks}. My
+				research is on interpretability of vision models and video generation. I am particularly
+				interested in how video models represent time, and in making these models more efficient.
 			</p>
 
 			<dl class="fact-list">
 				<div>
 					<dt>Affiliation</dt>
 					<dd>Applied Data Science Lab, IIIT-Delhi</dd>
-				</div>
-				<div>
-					<dt>Advisors</dt>
-					<dd>{@html advisorLinks}</dd>
 				</div>
 				<div>
 					<dt>Research</dt>
@@ -234,14 +248,24 @@
 			<h2>Recent Updates</h2>
 		</div>
 		<div class="section-body">
-			<ul class="row-list">
-				{#each news as item}
-					<li>
-						<span class="row-label">{item.date}</span>
-						<span class="row-text">{item.text}</span>
-					</li>
+			<div class="news">
+				{#each newsByYear as group (group.year)}
+					<div class="news-year">
+						<h3 class="news-year-label">{group.year}</h3>
+						<ul class="news-list">
+							{#each group.items as item, i (i)}
+								<li>
+									<span class="news-month">{item.date}</span>
+									<p class="news-text">
+										<span class="news-tag tag-{item.kind}">{kindLabel[item.kind]}</span>
+										{item.text}
+									</p>
+								</li>
+							{/each}
+						</ul>
+					</div>
 				{/each}
-			</ul>
+			</div>
 		</div>
 	</section>
 
@@ -276,7 +300,9 @@
 							</div>
 							<span>{item.period}</span>
 						</div>
+						{#if item.description}
 						<p>{item.description}</p>
+					{/if}
 					</article>
 				{/each}
 			</div>
@@ -455,6 +481,19 @@
 		font-size: 0.98rem;
 	}
 
+	.summary :global(a) {
+		color: var(--text-primary);
+		border-bottom: 1px solid var(--border-hover);
+		transition:
+			color 0.15s,
+			border-color 0.15s;
+	}
+
+	.summary :global(a:hover) {
+		color: var(--accent-teal);
+		border-bottom-color: var(--accent-teal);
+	}
+
 	.summary-text {
 		margin: 0.75rem 0 0;
 	}
@@ -549,6 +588,90 @@
 		color: var(--text-muted);
 		padding-top: 0.3rem;
 		line-height: 1.5;
+	}
+
+	.news {
+		display: grid;
+		gap: 1.75rem;
+	}
+
+	.news-year-label {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin: 0 0 0.4rem;
+		font-family: var(--mono);
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 0.14em;
+		color: var(--text-primary);
+	}
+
+	.news-year-label::after {
+		content: '';
+		flex: 1;
+		height: 1px;
+		background: var(--border);
+	}
+
+	.news-list {
+		list-style: none;
+		display: grid;
+	}
+
+	.news-list li {
+		display: grid;
+		grid-template-columns: 3rem minmax(0, 1fr);
+		gap: 0.75rem;
+		padding: 0.55rem 0;
+	}
+
+	.news-month {
+		font-family: var(--mono);
+		font-size: 11px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+		padding-top: 0.35rem;
+		line-height: 1.5;
+	}
+
+	.news-text {
+		margin: 0;
+		color: var(--text-secondary);
+		line-height: 1.7;
+	}
+
+	.news-tag {
+		--tag: var(--text-muted);
+		display: inline-block;
+		margin-right: 0.45rem;
+		padding: 0.05rem 0.45rem;
+		border-radius: var(--radius-sm);
+		font-family: var(--mono);
+		font-size: 10px;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		line-height: 1.6;
+		vertical-align: 0.12em;
+		color: var(--tag);
+		background: color-mix(in srgb, var(--tag) 11%, transparent);
+	}
+
+	.tag-award {
+		--tag: var(--accent-amber);
+	}
+
+	.tag-paper {
+		--tag: var(--accent-teal);
+	}
+
+	.tag-service {
+		--tag: var(--accent-blue);
+	}
+
+	.tag-milestone {
+		--tag: var(--accent-purple);
 	}
 
 	.education-list {

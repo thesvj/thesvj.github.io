@@ -3,29 +3,34 @@ export const advisors = [
 	{ name: 'Prof. Vikram Goyal', url: 'https://iiitd.ac.in/vikram' }
 ];
 
-export const news = [
+export type NewsKind = 'award' | 'paper' | 'service' | 'milestone';
+
+export type NewsItem = { date: string; kind: NewsKind; text: string };
+
+export const news: NewsItem[] = [
 	{
 		date: 'Oct 2026',
+		kind: 'award',
 		text: 'Received the CODS 2026 Student Travel Grant (ACM IKDD, Gandhinagar, Dec 2026).'
 	},
 	{
 		date: 'Sep 2026',
+		kind: 'award',
 		text: 'Received the Best TA Award at IIIT-Delhi for Information Integration and Applications (CSE656), Monsoon 2025, presented at the Institute Foundation Day on 8 September.'
 	},
 	{
 		date: 'Sep 2026',
+		kind: 'paper',
 		text: 'PANINI, our English–Manipuri translation system, accepted at WMT 2026 (Conference on Machine Translation).'
 	},
 	{
-		date: 'Aug 2026',
-		text: "'Temporal Fidelity', rejected at EMNLP 2026."
-	},
-	{
 		date: 'Jun 2026',
+		kind: 'service',
 		text: 'Attended ACM SIGMOD/PODS 2026 in Bangalore as a student volunteer, 31 May–5 June.'
 	},
 	{
 		date: 'Jul 2025',
+		kind: 'milestone',
 		text: 'Started my PhD in Computer Science at IIIT-Delhi, working in the Applied Data Science Lab.'
 	}
 ];
@@ -68,25 +73,22 @@ export const publications: Publication[] = [
 export const education = [
 	{
 		institution: 'IIIT-Delhi',
-		degree: 'PhD Candidate in Computer Science',
+		degree: 'PhD in Computer Science',
 		period: '2025 – Present',
-		description:
-			'I research interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models.',
+		description: 'Applied Data Science Lab.',
 		current: true
 	},
 	{
 		institution: 'IIST Trivandrum',
 		degree: 'M.Tech in Machine Learning and Computing',
 		period: '2023 – 2025',
-		description:
-			"Studied optimization, neural representation models, and statistical learning. My master's thesis was supervised by Prof. Deepak Mishra.",
+		description: "Master's thesis supervised by Prof. Deepak Mishra.",
 		current: false
 	},
 	{
 		institution: 'KNR College of Engineering',
 		degree: 'B.Tech in Computer Science and Engineering',
 		period: '2018 – 2022',
-		description: 'Learned basic computer science theory, systems programming, and algorithms.',
 		current: false
 	}
 ];

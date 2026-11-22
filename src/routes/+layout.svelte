@@ -12,7 +12,7 @@
 	<!-- Default SEO — pages override these in their own <svelte:head> -->
 	<meta
 		name="description"
-		content="Sai Varun Jamalpoor is a PhD Scholar at IIIT-Delhi working on interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models."
+		content="Sai Varun Jamalpoor is a PhD Student at IIIT-Delhi working on interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models."
 	/>
 	<meta name="author" content="Sai Varun Jamalpoor" />
 	<meta name="robots" content="index, follow" />
@@ -23,7 +23,7 @@
 	<meta property="og:image" content="https://thesvj.github.io/og-image.png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="Sai Varun Jamalpoor, PhD Scholar at IIIT-Delhi" />
+	<meta property="og:image:alt" content="Sai Varun Jamalpoor, PhD Student at IIIT-Delhi" />
 
 	<!-- Twitter / X Card defaults -->
 	<meta name="twitter:card" content="summary_large_image" />
