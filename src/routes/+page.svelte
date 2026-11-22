@@ -106,19 +106,19 @@
 	<link rel="canonical" href="https://thesvj.github.io/" />
 	<meta
 		name="description"
-		content="Sai Varun Jamalpoor is a PhD Student at IIIT-Delhi working on interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models."
+		content="Sai Varun Jamalpoor is a PhD Student at IIIT-Delhi working on the interpretability of vision and language models, and on world models that learn from visual data."
 	/>
 	<meta property="og:title" content="Sai Varun Jamalpoor | PhD Student at IIIT-Delhi" />
 	<meta
 		property="og:description"
-		content="PhD Student at IIIT-Delhi working on interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models."
+		content="PhD Student at IIIT-Delhi working on the interpretability of vision and language models, and on world models that learn from visual data."
 	/>
 	<meta property="og:url" content="https://thesvj.github.io/" />
 	<meta property="og:type" content="profile" />
 	<meta name="twitter:title" content="Sai Varun Jamalpoor | PhD Student at IIIT-Delhi" />
 	<meta
 		name="twitter:description"
-		content="PhD Student at IIIT-Delhi working on interpretability of vision models, video generative models, efficient generative AI, and temporal reasoning in video-language models."
+		content="PhD Student at IIIT-Delhi working on the interpretability of vision and language models, and on world models that learn from visual data."
 	/>
 	{@html jsonLdScript}
 </svelte:head>
@@ -164,8 +164,14 @@
 			<h1>Sai Varun Jamalpoor</h1>
 			<p class="summary">
 				I am a PhD student in Computer Science at IIIT-Delhi, advised by {@html advisorLinks}. My
-				research is on interpretability of vision models and video generation. I am particularly
-				interested in how video models represent time, and in making these models more efficient.
+				research is on the interpretability of vision and language models. I want to understand how
+				large vision and language models perform the tasks they do, by identifying the internal
+				representations and mechanisms that produce their behaviour.
+			</p>
+			<p class="summary">
+				My longer-term goal is to build world models: systems that develop a basic understanding of
+				the world by learning from visual data alone, much as humans and animals learn by observing
+				their surroundings.
 			</p>
 
 			<dl class="fact-list">
@@ -175,7 +181,7 @@
 				</div>
 				<div>
 					<dt>Research</dt>
-					<dd>Interpretability of vision models · Video generative models · Efficient generative AI · Temporal reasoning in video-language models</dd>
+					<dd>Interpretability · Vision and language models · World models</dd>
 				</div>
 			</dl>
 		</div>
