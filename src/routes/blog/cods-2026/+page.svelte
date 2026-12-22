@@ -21,6 +21,14 @@
 		December. I joined from the 14th, on a student travel grant.
 	</p>
 
+	<img
+		class="wide"
+		src="/blog/cods-2026/hall.jpg"
+		width="800"
+		height="450"
+		alt="A speaker in front of the CODS 2026 screen, seen from the audience in the lecture theatre"
+	/>
+
 	<h2>Day one: people and AI</h2>
 	<p>
 		The first keynote was by Nisheeth Vishnoi from Yale, on AI, work and human ability. The question
@@ -73,6 +81,23 @@
 		learning and privacy. The day ended with early career talks and the awards session.
 	</p>
 
+	<div class="pair">
+		<img
+			src="/blog/cods-2026/group.jpg"
+			width="800"
+			height="800"
+			loading="lazy"
+			alt="Five attendees standing in front of the CODS 2026 banner"
+		/>
+		<img
+			src="/blog/cods-2026/selfie.jpg"
+			width="800"
+			height="800"
+			loading="lazy"
+			alt="A selfie of three attendees in front of the CODS 2026 banner"
+		/>
+	</div>
+
 	<h2>What I am taking back</h2>
 	<p>
 		The idea I want to keep is from the first keynote: doing a task and checking a task are
@@ -116,6 +141,20 @@
 	}
 	p + p {
 		margin-top: 1.1rem;
+	}
+	img {
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-md);
+	}
+	.wide {
+		margin-top: 2rem;
+	}
+	.pair {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.75rem;
+		margin-top: 2rem;
 	}
 	.links a {
 		color: var(--accent-teal);
