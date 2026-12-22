@@ -15,7 +15,8 @@ export const interpretabilityCurriculum: StudyStage[] = [
 			'network-dissection',
 			'feature-visualization',
 			'tcav',
-			'sanity-checks'
+			'sanity-checks',
+			'gan-dissection'
 		],
 		core: ['zeiler-fergus', 'feature-visualization', 'grad-cam', 'sanity-checks', 'tcav']
 	},
@@ -24,17 +25,22 @@ export const interpretabilityCurriculum: StudyStage[] = [
 		title: 'Probing and attribution',
 		level: 'Foundations',
 		before: 'Linear classifiers, held-out evaluation, attention, and hidden representations.',
-		goal: 'Decoding information from layers, controlling probe capacity, path-based attribution, and the limits of attention weights.',
+		goal: 'Input attribution, local surrogates, decoding information from layers, controlling probe capacity, and the limits of attention weights.',
 		checkpoint:
 			'Probe every layer of a small model and report real-task accuracy beside a control task.',
 		readings: [
+			'lrp',
+			'lime',
+			'shap',
 			'linear-probes',
 			'integrated-gradients',
 			'attention-not-explanation',
 			'control-tasks',
-			'tuned-lens'
+			'logit-lens',
+			'tuned-lens',
+			'patchscopes'
 		],
-		core: ['linear-probes', 'control-tasks']
+		core: ['lime', 'shap', 'linear-probes', 'control-tasks', 'logit-lens']
 	},
 	{
 		id: 'circuits',
@@ -50,7 +56,8 @@ export const interpretabilityCurriculum: StudyStage[] = [
 			'induction-heads',
 			'superposition',
 			'ioi',
-			'grokking-progress'
+			'grokking-progress',
+			'bidirectional-induction'
 		],
 		core: ['circuits-zoom-in', 'transformer-circuits', 'induction-heads', 'superposition', 'ioi']
 	},
@@ -62,8 +69,16 @@ export const interpretabilityCurriculum: StudyStage[] = [
 		goal: 'Activation patching, interchange interventions, localization, editing, and automated circuit search.',
 		checkpoint:
 			'State a hypothesis, choose a counterfactual input, patch one state, and report the effect with two metrics.',
-		readings: ['causal-abstraction', 'rome', 'patching-practice', 'acdc'],
-		core: ['rome', 'patching-practice', 'causal-abstraction']
+		readings: [
+			'causal-mediation',
+			'causal-abstraction',
+			'rome',
+			'das',
+			'patching-practice',
+			'hydra-effect',
+			'acdc'
+		],
+		core: ['causal-mediation', 'rome', 'patching-practice', 'causal-abstraction', 'hydra-effect']
 	},
 	{
 		id: 'sparse',
@@ -76,33 +91,50 @@ export const interpretabilityCurriculum: StudyStage[] = [
 		readings: [
 			'sae-lm',
 			'towards-monosemanticity',
+			'scaling-monosemanticity',
 			'topk-sae',
+			'gemma-scope',
 			'transcoders',
 			'sparse-feature-circuits',
+			'crosscoders',
 			'circuit-tracing',
+			'spd',
 			'axbench',
 			'sae-probing'
 		],
-		core: ['towards-monosemanticity', 'topk-sae', 'circuit-tracing', 'axbench']
+		core: [
+			'towards-monosemanticity',
+			'scaling-monosemanticity',
+			'topk-sae',
+			'circuit-tracing',
+			'axbench'
+		]
 	},
 	{
 		id: 'language',
 		title: 'Inside language models',
 		level: 'Further study',
 		before: 'Transformer language models, probing, patching, and activation directions.',
-		goal: 'Factual memory, task vectors, steering directions, world state, and belief tracking.',
+		goal: 'Factual memory, linear and curved representations, steering directions, world state, belief tracking, and natural-language readouts.',
 		checkpoint:
 			'Decode a state that changes during a short text, edit it once, and check every answer that should change.',
 		readings: [
+			'rnn-cells',
 			'ffn-memories',
+			'linear-representation',
 			'othello-gpt',
+			'othello-linear',
 			'function-vectors',
 			'repe',
 			'refusal-direction',
+			'persona-vectors',
 			'llm-biology',
-			'lookbacks'
+			'lookbacks',
+			'counting-manifolds',
+			'natural-language-autoencoders',
+			'global-workspace'
 		],
-		core: ['othello-gpt', 'repe', 'refusal-direction', 'llm-biology']
+		core: ['linear-representation', 'othello-gpt', 'repe', 'refusal-direction', 'llm-biology']
 	},
 	{
 		id: 'vision',
@@ -113,7 +145,13 @@ export const interpretabilityCurriculum: StudyStage[] = [
 		goal: 'Relevance propagation, token artifacts, head-level text descriptions, and visual tokens in language models.',
 		checkpoint:
 			'Remove object tokens and matched random tokens from a vision-language model and compare the effect.',
-		readings: ['transformer-relevance', 'registers', 'clip-decomposition', 'vlm-visual-tokens'],
+		readings: [
+			'transformer-relevance',
+			'multimodal-neurons',
+			'registers',
+			'clip-decomposition',
+			'vlm-visual-tokens'
+		],
 		core: ['transformer-relevance', 'registers', 'clip-decomposition', 'vlm-visual-tokens']
 	},
 	{
@@ -144,8 +182,16 @@ export const interpretabilityCurriculum: StudyStage[] = [
 		goal: 'Concept formation over denoising steps, feature interventions, their failure modes, and cross-modal circuits.',
 		checkpoint:
 			'Compare a feature’s quality as a detector with its quality as a control, using the same images and seeds.',
-		readings: ['sdxl-sae', 'diffusion-concepts', 'diffract', 'look-dont-touch'],
-		core: ['sdxl-sae', 'diffusion-concepts']
+		readings: [
+			'sdxl-sae',
+			'saeuron',
+			'diffusion-concepts',
+			'look-dont-touch',
+			'diffract',
+			'd-scope',
+			'diffusion-oracle'
+		],
+		core: ['sdxl-sae', 'diffusion-concepts', 'look-dont-touch']
 	},
 	{
 		id: 'video',
@@ -160,11 +206,25 @@ export const interpretabilityCurriculum: StudyStage[] = [
 			'physical-law',
 			'intuitive-physics',
 			'video-attention',
+			'difftrack',
 			'video-physics-emergence',
 			'motion-maps',
-			'video-physics-attention'
+			'motion-heads',
+			'motion-unlearning',
+			'invisible-physics',
+			'video-physics-attention',
+			'rollout-faith'
 		],
-		core: ['vtcd', 'physical-law', 'video-attention', 'video-physics-emergence', 'motion-maps']
+		core: [
+			'vtcd',
+			'physical-law',
+			'video-attention',
+			'difftrack',
+			'video-physics-emergence',
+			'motion-maps',
+			'invisible-physics',
+			'rollout-faith'
+		]
 	}
 ];
 export const interpretabilityPreparation = [

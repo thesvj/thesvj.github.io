@@ -46,6 +46,56 @@ export const interpretabilityTimeline: Timeline = {
 				'Gradients describe local sensitivity. They can be noisy and can miss features whose effect has saturated.'
 		},
 		{
+			id: 'rnn-cells',
+			year: 2015,
+			label: 'Interpretable cells in recurrent networks',
+			theme: 'Language model internals',
+			authors: 'Andrej Karpathy, Justin Johnson & Li Fei-Fei',
+			title: 'Visualizing and Understanding Recurrent Networks',
+			url: 'https://arxiv.org/abs/1506.02078',
+			contribution:
+				'Analyzed character-level LSTMs and found individual cells that track line length, quotes, and brackets.',
+			impact:
+				'Gave early evidence that a language model can keep readable state over long distances.',
+			exercise:
+				'Train a small character model on bracketed text and look for a unit whose value follows nesting depth.',
+			caveat:
+				'Only some cells are easy to read. Later work shows that many concepts are spread over several units.'
+		},
+		{
+			id: 'lrp',
+			year: 2015,
+			label: 'Layer-wise relevance propagation',
+			theme: 'Probing & attribution',
+			authors: 'Sebastian Bach et al.',
+			title:
+				'On Pixel-Wise Explanations for Non-Linear Classifier Decisions by Layer-Wise Relevance Propagation',
+			url: 'https://doi.org/10.1371/journal.pone.0130140',
+			contribution:
+				'Decomposed a classifier output backwards through its layers into relevance scores for individual input pixels.',
+			impact: 'Established conservation-based attribution, later extended to transformers.',
+			exercise:
+				'Apply a basic propagation rule to a two-layer ReLU network and check that relevance is conserved at each layer.',
+			caveat:
+				'Different propagation rules give different maps, and conservation alone does not make a map faithful.'
+		},
+		{
+			id: 'lime',
+			year: 2016,
+			label: 'Local surrogate explanations',
+			theme: 'Probing & attribution',
+			authors: 'Marco Tulio Ribeiro, Sameer Singh & Carlos Guestrin',
+			title: '“Why Should I Trust You?”: Explaining the Predictions of Any Classifier',
+			url: 'https://arxiv.org/abs/1602.04938',
+			contribution:
+				'Explained one prediction by fitting a simple interpretable model to the classifier’s outputs near that input.',
+			impact: 'Made explanation possible for any classifier without access to its internals.',
+			exercise:
+				'Explain one prediction with several random seeds and neighborhood widths, then compare the top features.',
+			caveat:
+				'Explanations can vary with sampling and neighborhood choice, and describe input-output behavior rather than internal computation.'
+		},
+		{
 			id: 'linear-probes',
 			year: 2016,
 			label: 'Linear classifier probes',
@@ -114,6 +164,23 @@ export const interpretabilityTimeline: Timeline = {
 				'Only concepts in the labelled dataset can be found, and concepts spread over many units are missed.'
 		},
 		{
+			id: 'shap',
+			year: 2017,
+			label: 'Shapley additive explanations',
+			theme: 'Probing & attribution',
+			authors: 'Scott M. Lundberg & Su-In Lee',
+			title: 'A Unified Approach to Interpreting Model Predictions',
+			url: 'https://arxiv.org/abs/1705.07874',
+			contribution:
+				'Unified several additive attribution methods and connected them with Shapley values from cooperative game theory.',
+			impact:
+				'Gave feature attribution a common theoretical basis and became widely used, especially for tabular models.',
+			exercise:
+				'Compute exact Shapley values for a three-feature function and compare them with a sampled estimate.',
+			caveat:
+				'Results depend on how missing features are represented. Correlated features make the values harder to interpret.'
+		},
+		{
 			id: 'feature-visualization',
 			year: 2017,
 			label: 'Feature visualization',
@@ -164,6 +231,23 @@ export const interpretabilityTimeline: Timeline = {
 				'Randomize a trained CNN from the top layer down and measure how similar its saliency maps remain.',
 			caveat:
 				'Passing these tests is necessary for some uses but does not establish that a map is a correct explanation.'
+		},
+		{
+			id: 'gan-dissection',
+			year: 2018,
+			label: 'GAN Dissection',
+			theme: 'Visual explanations',
+			authors: 'David Bau et al.',
+			title: 'GAN Dissection: Visualizing and Understanding Generative Adversarial Networks',
+			url: 'https://arxiv.org/abs/1811.10597',
+			contribution:
+				'Found units in image generators that match object concepts, then switched them on and off to measure their causal effect.',
+			impact:
+				'Brought unit-level interventions to generative vision models before similar studies of diffusion.',
+			exercise:
+				'Ablate the units matched to one object class in a small GAN and measure how often that object disappears.',
+			caveat:
+				'Concept matching depends on a segmentation model, and the results concern convolutional GANs.'
 		},
 		{
 			id: 'attention-not-explanation',
@@ -217,6 +301,41 @@ export const interpretabilityTimeline: Timeline = {
 				'The claims are presented as hypotheses supported by case studies, not as laws that hold for every network.'
 		},
 		{
+			id: 'causal-mediation',
+			year: 2020,
+			label: 'Causal mediation analysis',
+			theme: 'Causal methods',
+			authors: 'Jesse Vig et al.',
+			title: 'Causal Mediation Analysis for Interpreting Neural NLP: The Case of Gender Bias',
+			url: 'https://arxiv.org/abs/2004.12265',
+			contribution:
+				'Treated neurons and attention heads as mediators and measured how much of an input change passes through each one.',
+			impact:
+				'Brought causal mediation to transformer language models, an approach used in later tracing and patching studies.',
+			exercise:
+				'Estimate direct and indirect effects for one attention head using pairs of prompts that differ in a single word.',
+			caveat:
+				'The case study covers binary gender bias in pretrained models, and effects of separate components need not add up.'
+		},
+		{
+			id: 'logit-lens',
+			year: 2020,
+			label: 'Logit lens',
+			theme: 'Probing & attribution',
+			authors: 'nostalgebraist',
+			title: 'Interpreting GPT: the Logit Lens',
+			url: 'https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens',
+			contribution:
+				'Applied GPT-2’s final decoder to intermediate layers to see how the predicted token changes with depth.',
+			impact:
+				'Gave a very simple view of layer-by-layer prediction and led to trained versions such as the tuned lens.',
+			exercise:
+				'Decode every layer of GPT-2 on one sentence and mark where the final prediction first appears.',
+			caveat:
+				'Intermediate layers need not use the same coordinates as the final layer, so unclear output does not mean missing information.',
+			sourceType: 'Blog post'
+		},
+		{
 			id: 'transformer-relevance',
 			year: 2020,
 			label: 'Relevance propagation for transformers',
@@ -249,6 +368,23 @@ export const interpretabilityTimeline: Timeline = {
 				'Project one feed-forward value vector through the unembedding matrix and list its highest-scoring tokens.',
 			caveat:
 				'Many keys match several patterns, and the vocabulary view is clearer in upper layers than in lower ones.'
+		},
+		{
+			id: 'multimodal-neurons',
+			year: 2021,
+			label: 'Multimodal neurons in CLIP',
+			theme: 'Vision & multimodal models',
+			authors: 'Gabriel Goh et al.',
+			title: 'Multimodal Neurons in Artificial Neural Networks',
+			url: 'https://distill.pub/2021/multimodal-neurons/',
+			contribution:
+				'Found CLIP neurons that respond to one concept across photographs, drawings, and written words.',
+			impact:
+				'Showed how abstract some units in vision-language models are, and related this to failures caused by text in images.',
+			exercise:
+				'Collect photos, sketches, and rendered text for one concept and compare a chosen neuron’s responses.',
+			caveat:
+				'Neurons can respond to several concepts, and naming one from its strongest examples can miss its other uses.'
 		},
 		{
 			id: 'causal-abstraction',
@@ -439,6 +575,23 @@ export const interpretabilityTimeline: Timeline = {
 				'Modular addition has a clean known structure. Natural tasks rarely allow such a complete description.'
 		},
 		{
+			id: 'das',
+			year: 2023,
+			label: 'Distributed alignment search',
+			theme: 'Causal methods',
+			authors: 'Atticus Geiger, Zhengxuan Wu, Christopher Potts, Thomas Icard & Noah D. Goodman',
+			title:
+				'Finding Alignments Between Interpretable Causal Variables and Distributed Neural Representations',
+			url: 'https://arxiv.org/abs/2303.02536',
+			contribution:
+				'Used gradient descent to find directions, rather than single neurons, that play the role of a variable in a causal model.',
+			impact: 'Made causal abstraction practical when a concept is spread across many neurons.',
+			exercise:
+				'Learn a rotation that isolates an equality variable in a small network, then test it by interchange on held-out inputs.',
+			caveat:
+				'A flexible search can find alignments that do not reflect normal computation, so held-out and control tests matter.'
+		},
+		{
 			id: 'tuned-lens',
 			year: 2023,
 			label: 'Tuned lens',
@@ -506,6 +659,38 @@ export const interpretabilityTimeline: Timeline = {
 				'Probe for foreground position at each denoising step, then move the represented foreground and inspect the output.',
 			caveat:
 				'The evidence concerns simple depth and foreground structure, not a full 3D model of the scene.'
+		},
+		{
+			id: 'hydra-effect',
+			year: 2023,
+			label: 'Self-repair after ablation',
+			theme: 'Causal methods',
+			authors: 'Thomas McGrath, Matthew Rahtz, Janos Kramar, Vladimir Mikulik & Shane Legg',
+			title: 'The Hydra Effect: Emergent Self-repair in Language Model Computations',
+			url: 'https://arxiv.org/abs/2307.15771',
+			contribution:
+				'Found that when one attention layer is ablated, a later layer can compensate for it.',
+			impact: 'Showed that a small ablation effect does not prove a component is unimportant.',
+			exercise:
+				'Ablate one head and compare its direct effect on the logits with the total change after later layers respond.',
+			caveat:
+				'The effect was studied mainly in factual recall and its strength varies across layers and prompts.'
+		},
+		{
+			id: 'othello-linear',
+			year: 2023,
+			label: 'Linear world state in Othello models',
+			theme: 'Language model internals',
+			authors: 'Neel Nanda, Andrew Lee & Martin Wattenberg',
+			title: 'Emergent Linear Representations in World Models of Self-Supervised Sequence Models',
+			url: 'https://arxiv.org/abs/2309.00941',
+			contribution:
+				'Found that the Othello model’s board state is linear when described as own and opponent pieces instead of black and white.',
+			impact:
+				'Showed that the choice of variables can decide whether a representation looks simple, and controlled the model with vector arithmetic.',
+			exercise:
+				'Train linear probes with absolute and player-relative labels on the same activations and compare accuracy.',
+			caveat: 'The evidence comes from a synthetic game, where the true state is known exactly.'
 		},
 		{
 			id: 'sae-lm',
@@ -646,6 +831,41 @@ export const interpretabilityTimeline: Timeline = {
 				'The study uses simple input-output tasks, and vector addition composes tasks only to some extent.'
 		},
 		{
+			id: 'linear-representation',
+			year: 2023,
+			label: 'Linear representation hypothesis',
+			theme: 'Language model internals',
+			authors: 'Kiho Park, Yo Joong Choe & Victor Veitch',
+			title: 'The Linear Representation Hypothesis and the Geometry of Large Language Models',
+			url: 'https://arxiv.org/abs/2311.03658',
+			contribution:
+				'Used counterfactuals to define what it means for a concept to be a direction, and connected the definitions to probing and steering.',
+			impact:
+				'Clarified an assumption behind probes, steering vectors, and sparse features, and proposed a causal inner product.',
+			exercise:
+				'Estimate one concept direction from word pairs and compare similarities under Euclidean and whitened inner products.',
+			caveat:
+				'The theory covers concepts that fit its counterfactual definition. Other work finds circular and multidimensional features.'
+		},
+		{
+			id: 'patchscopes',
+			year: 2024,
+			label: 'Patchscopes',
+			theme: 'Probing & attribution',
+			authors: 'Asma Ghandeharioun, Avi Caciularu, Adam Pearce, Lucas Dixon & Mor Geva',
+			title:
+				'Patchscopes: A Unifying Framework for Inspecting Hidden Representations of Language Models',
+			url: 'https://arxiv.org/abs/2401.06102',
+			contribution:
+				'Moved a hidden state into a separate prompt so that a language model can describe it in words.',
+			impact:
+				'Placed vocabulary projections and several interventions in one framework, and allowed one model to inspect another.',
+			exercise:
+				'Patch the final token of a named entity into a description prompt and compare the answers from each source layer.',
+			caveat:
+				'The explaining model can add its own knowledge, so a fluent description needs a separate check.'
+		},
+		{
 			id: 'vtcd',
 			year: 2024,
 			label: 'Concept discovery in video transformers',
@@ -680,6 +900,23 @@ export const interpretabilityTimeline: Timeline = {
 				'Rank features by estimated effect on one logit difference, then ablate the top features to check the estimate.',
 			caveat:
 				'Circuits inherit autoencoder errors, and fast linear estimates of effects can disagree with real interventions.'
+		},
+		{
+			id: 'scaling-monosemanticity',
+			year: 2024,
+			label: 'Sparse features in a production model',
+			theme: 'Sparse features',
+			authors: 'Adly Templeton et al.',
+			title: 'Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet',
+			url: 'https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html',
+			contribution:
+				'Scaled sparse autoencoders to Claude 3 Sonnet and extracted many interpretable features.',
+			impact:
+				'Showed that dictionary learning can work well beyond toy models and found features that appear relevant to safety.',
+			exercise:
+				'Choose a feature in an open autoencoder and test its description on examples written to break it.',
+			caveat:
+				'The dictionary is incomplete, and a feature related to a harmful topic does not show that the model will act harmfully.'
 		},
 		{
 			id: 'topk-sae',
@@ -733,6 +970,23 @@ export const interpretabilityTimeline: Timeline = {
 				'A transcoder approximates input-output behavior and may compute it differently from the original MLP.'
 		},
 		{
+			id: 'gemma-scope',
+			year: 2024,
+			label: 'Gemma Scope',
+			theme: 'Sparse features',
+			authors: 'Tom Lieberum et al.',
+			title: 'Gemma Scope: Open Sparse Autoencoders Everywhere All At Once on Gemma 2',
+			url: 'https://arxiv.org/abs/2408.05147',
+			contribution:
+				'Released sparse autoencoders for every layer and sublayer of Gemma 2 2B and 9B, with selected layers of the 27B model.',
+			impact:
+				'Let researchers without large training budgets study sparse features across a whole model.',
+			exercise:
+				'Load autoencoders for three layers and follow how the active features for one sentence change with depth.',
+			caveat:
+				'Findings can depend on these particular models and dictionaries, and reconstruction is not exact.'
+		},
+		{
 			id: 'vlm-visual-tokens',
 			year: 2024,
 			label: 'Visual tokens in vision-language models',
@@ -748,6 +1002,25 @@ export const interpretabilityTimeline: Timeline = {
 				'Remove the tokens covering an object, then remove an equal number of random tokens, and compare the answers.',
 			caveat:
 				'The analysis focuses on LLaVA. Other ways of joining vision and language can behave differently.'
+		},
+		{
+			id: 'crosscoders',
+			year: 2024,
+			label: 'Sparse crosscoders',
+			theme: 'Sparse features',
+			authors:
+				'Jack Lindsey, Adly Templeton, Jonathan Marcus, Thomas Conerly, Joshua Batson & Christopher Olah',
+			title: 'Sparse Crosscoders for Cross-Layer Features and Model Diffing',
+			url: 'https://transformer-circuits.pub/2024/crosscoders/index.html',
+			contribution:
+				'Trained one sparse dictionary that reads from and writes to several layers, and extended the idea to comparing models.',
+			impact:
+				'Gave a way to follow a feature through layers and to study what differs between two related models.',
+			exercise:
+				'Train a crosscoder on two layers of a toy transformer and count shared and layer-specific features.',
+			caveat:
+				'A preliminary note by the authors’ own description. Later work found that sparsity penalties can make shared features look model-specific.',
+			sourceType: 'Research note'
 		},
 		{
 			id: 'sdxl-sae',
@@ -798,7 +1071,25 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Compare a difference-in-means direction with the best sparse feature on the same held-out concept labels.',
 			caveat:
-				'Results concern particular models, autoencoders, and tasks. They do not test every use of sparse features.'
+				'Results concern particular models, autoencoders, and tasks. They do not test every use of sparse features. A May 2026 preprint reports much better steering with supervised feature selection.'
+		},
+		{
+			id: 'saeuron',
+			year: 2025,
+			label: 'Concept unlearning with sparse features',
+			theme: 'Image diffusion',
+			authors: 'Bartosz Cywiński & Kamil Deja',
+			title:
+				'SAeUron: Interpretable Concept Unlearning in Diffusion Models with Sparse Autoencoders',
+			url: 'https://arxiv.org/abs/2501.18052',
+			contribution:
+				'Trained sparse autoencoders on activations from several denoising steps and blocked selected features to remove concepts.',
+			impact:
+				'Connected feature discovery with a practical editing task and reported strong unlearning results.',
+			exercise:
+				'Suppress features for one style and measure both its removal and the damage to unrelated prompts.',
+			caveat:
+				'Suppression at inference does not erase knowledge from the weights. Later work reports artifacts from direct edits of sparse features.'
 		},
 		{
 			id: 'concept-attention',
@@ -939,6 +1230,73 @@ export const interpretabilityTimeline: Timeline = {
 				'The dataset uses short, structured stories. Tracking in long natural text may use other mechanisms.'
 		},
 		{
+			id: 'difftrack',
+			year: 2025,
+			label: 'Temporal correspondence in video diffusion',
+			theme: 'Video models',
+			authors: 'Jisu Nam et al.',
+			title: 'Emergent Temporal Correspondences from Video Diffusion Transformers',
+			url: 'https://arxiv.org/abs/2506.17220',
+			contribution:
+				'Measured how layers, representations, and timesteps in video diffusion transformers match points across frames.',
+			impact:
+				'Found that query-key similarity in specific layers carries temporal matching, and used it for zero-shot point tracking.',
+			exercise:
+				'Track one point through a generated clip using query-key similarity from several layers and compare the errors.',
+			caveat:
+				'Matching points across visible frames is different from keeping the state of an object that is hidden.'
+		},
+		{
+			id: 'spd',
+			year: 2025,
+			label: 'Stochastic parameter decomposition',
+			theme: 'Sparse features',
+			authors: 'Lucius Bushnaq, Dan Braun & Lee Sharkey',
+			title: 'Stochastic Parameter Decomposition',
+			url: 'https://arxiv.org/abs/2506.20790',
+			contribution:
+				'Decomposed network weights into sparsely used components with a method more scalable and stable than earlier attribution-based decomposition.',
+			impact:
+				'Offered an alternative to activation dictionaries by treating mechanisms as parts of the parameters.',
+			exercise:
+				'Decompose a toy model of superposition and compare the recovered components with its known mechanisms.',
+			caveat: 'The experiments remain small compared with modern language models.'
+		},
+		{
+			id: 'persona-vectors',
+			year: 2025,
+			label: 'Persona vectors',
+			theme: 'Language model internals',
+			authors: 'Runjin Chen, Andy Arditi, Henry Sleight, Owain Evans & Jack Lindsey',
+			title: 'Persona Vectors: Monitoring and Controlling Character Traits in Language Models',
+			url: 'https://arxiv.org/abs/2507.21509',
+			contribution:
+				'Extracted activation directions for character traits from natural-language descriptions, then used them for monitoring and steering.',
+			impact:
+				'Linked internal directions to personality changes during fine-tuning and to the training data that causes them.',
+			exercise:
+				'Extract a direction for a formal writing style and test whether it predicts the style of new responses.',
+			caveat:
+				'Traits are defined and scored through prompts and model judges, and related traits can share directions.'
+		},
+		{
+			id: 'counting-manifolds',
+			year: 2025,
+			label: 'Feature manifolds for counting',
+			theme: 'Language model internals',
+			authors: 'Wes Gurnee et al.',
+			title: 'When Models Manipulate Manifolds: The Geometry of a Counting Task',
+			url: 'https://transformer-circuits.pub/2025/linebreaks/index.html',
+			contribution:
+				'Studied how Claude 3.5 Haiku tracks position in a line and decides when to break fixed-width text.',
+			impact:
+				'Showed that one mechanism can be read both as discrete features and as movement along a curved manifold.',
+			exercise:
+				'Average hidden states by character position in a line and plot them on their first three principal components.',
+			caveat:
+				'This is a detailed study of one perceptual task in one model. Other quantities may have a different geometry.'
+		},
+		{
 			id: 'video-physics-emergence',
 			year: 2026,
 			label: 'Physics inside video encoders',
@@ -973,6 +1331,41 @@ export const interpretabilityTimeline: Timeline = {
 				'Generate a clip with one moving and one still object, then check whether the motion word’s map follows only the moving one.',
 			caveat:
 				'Localization shows where a motion concept is expressed, not how the model computes the trajectory.',
+			sourceType: 'Research preprint'
+		},
+		{
+			id: 'natural-language-autoencoders',
+			year: 2026,
+			label: 'Natural language autoencoders',
+			theme: 'Probing & attribution',
+			authors: 'Kit Fraser-Taliente et al.',
+			title: 'Natural Language Autoencoders Produce Unsupervised Explanations of LLM Activations',
+			url: 'https://transformer-circuits.pub/2026/nla/',
+			contribution:
+				'Jointly trained one model to describe an activation in words and another to reconstruct the activation from that description.',
+			impact:
+				'Used reconstruction to train readable explanations without labels, and applied them to model auditing.',
+			exercise:
+				'Write a short description of a toy activation, give it to a separate decoder, and measure how much is recovered.',
+			caveat:
+				'Good reconstruction does not guarantee that every sentence of an explanation is true. The authors corroborate audit findings with independent methods.'
+		},
+		{
+			id: 'invisible-physics',
+			year: 2026,
+			label: 'Hidden physical knowledge in video diffusion',
+			theme: 'Video models',
+			authors: 'Parsa Esmati et al.',
+			title: 'The Invisible Hand of Physics: When Video Diffusion Models Know More Than They Show',
+			url: 'https://arxiv.org/abs/2606.05328',
+			contribution:
+				'Inverted sampling for real videos and probed the recovered diffusion states for physical plausibility.',
+			impact:
+				'Found plausibility linearly decodable inside the denoising transformer but absent from its VAE input.',
+			exercise:
+				'Probe a toy video generator for valid and invalid motion, with its input latents as a baseline.',
+			caveat:
+				'Decodability does not show that generation uses the signal, and approximate inversion can add errors.',
 			sourceType: 'Research preprint'
 		},
 		{
@@ -1012,6 +1405,60 @@ export const interpretabilityTimeline: Timeline = {
 			sourceType: 'Research preprint'
 		},
 		{
+			id: 'global-workspace',
+			year: 2026,
+			label: 'Verbalizable representations',
+			theme: 'Language model internals',
+			authors: 'Wes Gurnee et al.',
+			title: 'Verbalizable Representations Form a Global Workspace in Language Models',
+			url: 'https://transformer-circuits.pub/2026/workspace/index.html',
+			contribution:
+				'Identified a small set of internal representations that Claude can report, control, and use for flexible reasoning.',
+			impact:
+				'Separated concepts a model is ready to express from the larger amount of processing beneath them.',
+			exercise:
+				'List the intermediate concepts needed for a two-step question and design an intervention that tests one of them.',
+			caveat:
+				'The workspace is a functional comparison. The authors take no position on subjective experience.'
+		},
+		{
+			id: 'motion-heads',
+			year: 2026,
+			label: 'Motion heads in diffusion transformers',
+			theme: 'Video models',
+			authors: 'Sunyoung Jung et al.',
+			title: 'Controlling Motion Transfer in Diffusion Transformers via Attention Heads',
+			url: 'https://arxiv.org/abs/2607.11081',
+			contribution:
+				'Identified separate attention heads specialized for motion and for spatial structure in video diffusion transformers.',
+			impact:
+				'Used head-level analysis to transfer motion between videos without changing model parameters.',
+			exercise:
+				'Score heads on clips with the same motion but different objects, then ablate the best head and a random one.',
+			caveat:
+				'Specialization is measured for motion transfer and does not imply that a head has only one function.',
+			sourceType: 'Research preprint'
+		},
+		{
+			id: 'bidirectional-induction',
+			year: 2026,
+			label: 'Induction in masked diffusion language models',
+			theme: 'Features & circuits',
+			authors: 'Andy Catruna & Emilian Radoi',
+			title:
+				'Induction in Both Directions: A Mechanistic Analysis of In-Context Learning in Masked Diffusion Language Models',
+			url: 'https://arxiv.org/abs/2607.15893',
+			contribution:
+				'Compared matched attention-only models and found a bidirectional induction circuit in masked diffusion language models.',
+			impact:
+				'Tested how a known language circuit changes when generation works by denoising instead of left to right.',
+			exercise:
+				'Mask one token in a repeated sequence and compare induction with left context only and with both sides visible.',
+			caveat:
+				'The main comparison uses attention-only models, so larger diffusion language models need separate study.',
+			sourceType: 'Research preprint'
+		},
+		{
 			id: 'video-physics-attention',
 			year: 2026,
 			label: 'Attention and physics failures in video',
@@ -1028,6 +1475,78 @@ export const interpretabilityTimeline: Timeline = {
 				'Plot attention against spatial distance for several rotary frequency scales in a toy attention layer.',
 			caveat:
 				'September 2026 preprint. Improved physical plausibility after a change supports the explanation but does not exclude other causes.',
+			sourceType: 'Research preprint'
+		},
+		{
+			id: 'rollout-faith',
+			year: 2026,
+			label: 'Interventions that last through a rollout',
+			theme: 'Video models',
+			authors: 'Junchi Yao, Ziyi Wang, Youling Huang & Lijie Hu',
+			title: 'RolloutFaith: Auditing Persistent Internal Interventions in Visual World Model',
+			url: 'https://arxiv.org/abs/2609.36843',
+			contribution:
+				'Measured whether an internal correction in a world model still improves later predictions after the editing stops.',
+			impact:
+				'Separated changing the current output from changing a state that persists, and located the carriers of lasting effects in three models.',
+			exercise:
+				'Edit the hidden position in a toy recurrent world model once and plot the effect over the next twenty steps.',
+			caveat:
+				'Tests use Crafter, Cartpole, and CoinRun. Large video generators may carry state between steps differently.',
+			sourceType: 'Research preprint'
+		},
+		{
+			id: 'motion-unlearning',
+			year: 2026,
+			label: 'Motion concepts and unlearning',
+			theme: 'Video models',
+			authors: 'Ping Liu & Chi Zhang',
+			title: 'Motion Concept Unlearning in Video Diffusion Models',
+			url: 'https://arxiv.org/abs/2609.36832',
+			contribution:
+				'Used causal interventions to study where video diffusion transformers carry motion concepts, then built a method to remove them during sampling.',
+			impact:
+				'Found concept-specific motion information in text-conditioning attention, while disturbing temporal position encoding harms all motion.',
+			exercise:
+				'Suppress one motion word and measure the target motion, other motions, and object appearance separately.',
+			caveat:
+				'The method corrects outputs during sampling and does not remove the concept from the model weights.',
+			sourceType: 'Research preprint'
+		},
+		{
+			id: 'd-scope',
+			year: 2026,
+			label: 'Sparse features in diffusion transformers',
+			theme: 'Image diffusion',
+			authors: 'Xinyue Xu, Jiahao Zhang, Lijie Hu, Peter Hase & Hao Wang',
+			title: 'D-Scope: Decomposing and Steering Diffusion Transformers with Sparse Autoencoders',
+			url: 'https://arxiv.org/abs/2609.39625',
+			contribution:
+				'Characterized 150 sparse autoencoders across two diffusion transformer families and linked features to visual evidence and masked interventions.',
+			impact:
+				'Showed that high reconstruction quality can coexist with poor dictionary use, and tested interpretation and control separately.',
+			exercise:
+				'Choose a feature from its top image patches, then steer it at five strengths in one region with a fixed seed.',
+			caveat:
+				'Reported gains use the best strength for each case, and preservation outside the edited region does not improve consistently.',
+			sourceType: 'Research preprint'
+		},
+		{
+			id: 'diffusion-oracle',
+			year: 2026,
+			label: 'Diffusion activations in natural language',
+			theme: 'Image diffusion',
+			authors: 'Yukinori Yamamoto, Kotaro Yoshida & Ryotaro Shimizu',
+			title: 'Interpreting Diffusion Model Activations in Natural Language',
+			url: 'https://arxiv.org/abs/2611.28621',
+			contribution:
+				'Trained a model to answer open-ended questions about diffusion activations during generation.',
+			impact:
+				'Brought activation question answering from language models to images, and used it for steering and component attribution.',
+			exercise:
+				'Ask about object, color, and layout at several denoising steps and score the answers against the final image.',
+			caveat:
+				'Answers can reflect what the trained reader has learned, so they need checks against interventions or simpler probes.',
 			sourceType: 'Research preprint'
 		}
 	]
