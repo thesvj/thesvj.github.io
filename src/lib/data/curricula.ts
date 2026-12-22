@@ -4,6 +4,10 @@ import { cvCurriculum, cvPreparation } from './cv-curriculum';
 import { genaiCurriculum, genaiPreparation } from './genai-curriculum';
 import { mlCurriculum, mlPreparation, type StudyStage } from './ml-curriculum';
 import { dlCurriculum, dlPreparation } from './dl-curriculum';
+import {
+	interpretabilityCurriculum,
+	interpretabilityPreparation
+} from './interpretability-curriculum';
 
 export type Preparation = { title: string; url: string; note: string };
 export type Curriculum = {
@@ -47,6 +51,13 @@ export const curricula: Record<string, Curriculum> = {
 		prerequisites:
 			'Probability, multivariable calculus, linear algebra, neural networks, optimization, and numerical programming.',
 		recentFrom: 2024
+	},
+	interpretability: {
+		stages: interpretabilityCurriculum,
+		preparation: interpretabilityPreparation,
+		prerequisites:
+			'Linear algebra, probability, neural networks, transformers, diffusion models, and PyTorch.',
+		recentFrom: 2025
 	},
 	'deep-learning': {
 		stages: dlCurriculum,

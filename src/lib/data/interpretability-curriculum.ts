@@ -1,0 +1,181 @@
+import type { StudyStage } from './ml-curriculum';
+export const interpretabilityCurriculum: StudyStage[] = [
+	{
+		id: 'visual',
+		title: 'Visual explanations',
+		level: 'Foundations',
+		before: 'Convolutional networks, image classification, gradients, and backpropagation.',
+		goal: 'Saliency, class activation maps, optimized images, unit labels, and tests that separate a useful map from a pleasing one.',
+		checkpoint:
+			'Produce two saliency maps for one classifier and test both after randomizing its weights.',
+		readings: [
+			'zeiler-fergus',
+			'saliency-maps',
+			'grad-cam',
+			'network-dissection',
+			'feature-visualization',
+			'tcav',
+			'sanity-checks'
+		],
+		core: ['zeiler-fergus', 'feature-visualization', 'grad-cam', 'sanity-checks', 'tcav']
+	},
+	{
+		id: 'probing',
+		title: 'Probing and attribution',
+		level: 'Foundations',
+		before: 'Linear classifiers, held-out evaluation, attention, and hidden representations.',
+		goal: 'Decoding information from layers, controlling probe capacity, path-based attribution, and the limits of attention weights.',
+		checkpoint:
+			'Probe every layer of a small model and report real-task accuracy beside a control task.',
+		readings: [
+			'linear-probes',
+			'integrated-gradients',
+			'attention-not-explanation',
+			'control-tasks',
+			'tuned-lens'
+		],
+		core: ['linear-probes', 'control-tasks']
+	},
+	{
+		id: 'circuits',
+		title: 'Features, circuits, and superposition',
+		level: 'Foundations',
+		before: 'Matrix products, transformer blocks, attention heads, and the residual stream.',
+		goal: 'Reading algorithms from weights, induction, task circuits, and storing more features than dimensions.',
+		checkpoint:
+			'Train a two-layer attention-only transformer on repeated sequences and identify its induction heads.',
+		readings: [
+			'circuits-zoom-in',
+			'transformer-circuits',
+			'induction-heads',
+			'superposition',
+			'ioi',
+			'grokking-progress'
+		],
+		core: ['circuits-zoom-in', 'transformer-circuits', 'induction-heads', 'superposition', 'ioi']
+	},
+	{
+		id: 'causal',
+		title: 'Causal methods',
+		level: 'Foundations',
+		before: 'Circuits, probing, counterfactual inputs, and basic causal inference.',
+		goal: 'Activation patching, interchange interventions, localization, editing, and automated circuit search.',
+		checkpoint:
+			'State a hypothesis, choose a counterfactual input, patch one state, and report the effect with two metrics.',
+		readings: ['causal-abstraction', 'rome', 'patching-practice', 'acdc'],
+		core: ['rome', 'patching-practice', 'causal-abstraction']
+	},
+	{
+		id: 'sparse',
+		title: 'Sparse features and attribution graphs',
+		level: 'Further study',
+		before: 'Superposition, autoencoders, sparsity penalties, and activation patching.',
+		goal: 'Sparse autoencoders, transcoders, feature-level circuits, and comparison with simple baselines.',
+		checkpoint:
+			'Train a sparse autoencoder on toy features with known directions, then on one layer of a small language model.',
+		readings: [
+			'sae-lm',
+			'towards-monosemanticity',
+			'topk-sae',
+			'transcoders',
+			'sparse-feature-circuits',
+			'circuit-tracing',
+			'axbench',
+			'sae-probing'
+		],
+		core: ['towards-monosemanticity', 'topk-sae', 'circuit-tracing', 'axbench']
+	},
+	{
+		id: 'language',
+		title: 'Inside language models',
+		level: 'Further study',
+		before: 'Transformer language models, probing, patching, and activation directions.',
+		goal: 'Factual memory, task vectors, steering directions, world state, and belief tracking.',
+		checkpoint:
+			'Decode a state that changes during a short text, edit it once, and check every answer that should change.',
+		readings: [
+			'ffn-memories',
+			'othello-gpt',
+			'function-vectors',
+			'repe',
+			'refusal-direction',
+			'llm-biology',
+			'lookbacks'
+		],
+		core: ['othello-gpt', 'repe', 'refusal-direction', 'llm-biology']
+	},
+	{
+		id: 'vision',
+		title: 'Vision transformers and vision-language models',
+		level: 'Further study',
+		before:
+			'Vision transformers, contrastive image-text training, and residual-stream decomposition.',
+		goal: 'Relevance propagation, token artifacts, head-level text descriptions, and visual tokens in language models.',
+		checkpoint:
+			'Remove object tokens and matched random tokens from a vision-language model and compare the effect.',
+		readings: ['transformer-relevance', 'registers', 'clip-decomposition', 'vlm-visual-tokens'],
+		core: ['transformer-relevance', 'registers', 'clip-decomposition', 'vlm-visual-tokens']
+	},
+	{
+		id: 'diffusion',
+		title: 'Inside image diffusion models',
+		level: 'Further study',
+		before: 'Denoising diffusion, U-Nets, cross-attention, probing, and causal tracing.',
+		goal: 'Attention maps, semantic directions, scene geometry, correspondence, and where visual knowledge is held.',
+		checkpoint:
+			'Probe one scene property across timesteps, then intervene on it and test whether the image follows.',
+		readings: [
+			'prompt-to-prompt',
+			'daam',
+			'h-space',
+			'dift',
+			'ldm-scene',
+			't2i-knowledge',
+			'concept-attention'
+		],
+		core: ['prompt-to-prompt', 'daam', 'h-space', 'ldm-scene', 'concept-attention']
+	},
+	{
+		id: 'diffusion-features',
+		title: 'Sparse features and circuits in diffusion',
+		level: 'Research',
+		before:
+			'Image diffusion internals, sparse autoencoders, transcoders, and diffusion transformers.',
+		goal: 'Concept formation over denoising steps, feature interventions, their failure modes, and cross-modal circuits.',
+		checkpoint:
+			'Compare a feature’s quality as a detector with its quality as a control, using the same images and seeds.',
+		readings: ['sdxl-sae', 'diffusion-concepts', 'diffract', 'look-dont-touch'],
+		core: ['sdxl-sae', 'diffusion-concepts']
+	},
+	{
+		id: 'video',
+		title: 'Video models and world state',
+		level: 'Research',
+		before: 'Video transformers, video diffusion, probing, interventions, and simple mechanics.',
+		goal: 'Spatiotemporal concepts, motion localization, physical variables, and why generated motion can break physical rules.',
+		checkpoint:
+			'Build a toy video world with a hidden object and separate behavioral success from evidence of an internal state.',
+		readings: [
+			'vtcd',
+			'physical-law',
+			'intuitive-physics',
+			'video-attention',
+			'video-physics-emergence',
+			'motion-maps',
+			'video-physics-attention'
+		],
+		core: ['vtcd', 'physical-law', 'video-attention', 'video-physics-emergence', 'motion-maps']
+	}
+];
+export const interpretabilityPreparation = [
+	{
+		title: 'Mechanistic Interpretability for AI Safety: A Review',
+		url: 'https://arxiv.org/abs/2404.14082',
+		note: 'Leonard Bereska and Efstratios Gavves. Core concepts, causal methods, and links to AI safety.'
+	},
+	{
+		title: 'Open Problems in Mechanistic Interpretability',
+		url: 'https://arxiv.org/abs/2501.16496',
+		note: 'Lee Sharkey et al. Limits of current methods and open research questions.'
+	}
+];

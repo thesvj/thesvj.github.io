@@ -3,6 +3,7 @@ import { nlpTimeline } from './natural-language-processing';
 import { cvTimeline } from './computer-vision';
 import { generativeAITimeline } from './generative-ai';
 import { deepLearningTimeline } from './deep-learning';
+import { interpretabilityTimeline } from './interpretability';
 
 export type TimelineEntry = {
 	sourceType?: string;
@@ -1287,5 +1288,6 @@ export const timelines: Timeline[] = [
 	generativeAITimeline,
 	nlpTimeline,
 	cvTimeline,
-	aiTimeline
+	aiTimeline,
+	interpretabilityTimeline
 ];

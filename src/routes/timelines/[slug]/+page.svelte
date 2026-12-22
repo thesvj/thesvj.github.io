@@ -71,7 +71,16 @@
 		'Scaling & adaptation': 'var(--accent-blue)',
 		'Post-training': 'var(--accent-teal)',
 		'Efficient architectures': 'var(--accent-purple)',
-		'Recent research': 'var(--accent-coral)'
+		'Recent research': 'var(--accent-coral)',
+		'Visual explanations': 'var(--accent-amber)',
+		'Probing & attribution': 'var(--accent-blue)',
+		'Features & circuits': 'var(--accent-teal)',
+		'Causal methods': 'var(--accent-coral)',
+		'Sparse features': 'var(--accent-purple)',
+		'Language model internals': 'var(--accent-blue)',
+		'Vision & multimodal models': 'var(--accent-teal)',
+		'Image diffusion': 'var(--accent-coral)',
+		'Video models': 'var(--accent-purple)'
 	};
 	let themes = $derived([...new Set(data.timeline.entries.map((entry) => entry.theme))]);
 	let visible = $derived(
