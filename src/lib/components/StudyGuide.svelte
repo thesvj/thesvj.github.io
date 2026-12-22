@@ -4,11 +4,13 @@
 	let {
 		stages,
 		preparation,
+		surveys = [],
 		prerequisites,
 		onStageSelect
 	}: {
 		stages: StudyStage[];
 		preparation: Preparation[];
+		surveys?: Preparation[];
 		prerequisites: string;
 		onStageSelect: (id: string) => void;
 	} = $props();
@@ -28,6 +30,19 @@
 			</ul>
 		</div>
 	</details>
+	{#if surveys.length}
+		<details>
+			<summary>Survey papers ({surveys.length})</summary>
+			<div class="guide-content">
+				<ul>
+					{#each surveys as survey (survey.url)}<li>
+							<a href={survey.url} target="_blank" rel="noreferrer noopener">{survey.title} ↗</a>
+							<p>{survey.note}</p>
+						</li>{/each}
+				</ul>
+			</div>
+		</details>
+	{/if}
 	<details>
 		<summary>Topics and exercises</summary>
 		<div class="guide-content stage-list">

@@ -147,6 +147,7 @@
 	{#if stages.length}<StudyGuide
 			{stages}
 			preparation={curriculum.preparation}
+			surveys={curriculum.surveys}
 			prerequisites={curriculum.prerequisites}
 			onStageSelect={openStage}
 		/>{/if}

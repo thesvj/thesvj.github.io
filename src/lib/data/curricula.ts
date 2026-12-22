@@ -6,13 +6,15 @@ import { mlCurriculum, mlPreparation, type StudyStage } from './ml-curriculum';
 import { dlCurriculum, dlPreparation } from './dl-curriculum';
 import {
 	interpretabilityCurriculum,
-	interpretabilityPreparation
+	interpretabilityPreparation,
+	interpretabilitySurveys
 } from './interpretability-curriculum';
 
 export type Preparation = { title: string; url: string; note: string };
 export type Curriculum = {
 	stages: StudyStage[];
 	preparation: Preparation[];
+	surveys?: Preparation[];
 	prerequisites: string;
 	recentFrom: number;
 };
@@ -55,6 +57,7 @@ export const curricula: Record<string, Curriculum> = {
 	interpretability: {
 		stages: interpretabilityCurriculum,
 		preparation: interpretabilityPreparation,
+		surveys: interpretabilitySurveys,
 		prerequisites:
 			'Linear algebra, probability, neural networks, transformers, diffusion models, and PyTorch.',
 		recentFrom: 2025

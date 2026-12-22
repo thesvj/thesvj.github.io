@@ -275,13 +275,95 @@ export const interpretabilityCurriculum: StudyStage[] = [
 ];
 export const interpretabilityPreparation = [
 	{
-		title: 'Mechanistic Interpretability for AI Safety: A Review',
-		url: 'https://arxiv.org/abs/2404.14082',
-		note: 'Leonard Bereska and Efstratios Gavves. Core concepts, causal methods, and links to AI safety.'
+		title: 'A Primer on the Inner Workings of Transformer-based Language Models',
+		url: 'https://arxiv.org/abs/2405.00208',
+		note: 'Javier Ferrando et al., 2024. A concise technical introduction to interpretability methods and known mechanisms.'
+	},
+	{
+		title:
+			'A Practical Review of Mechanistic Interpretability for Transformer-Based Language Models',
+		url: 'https://arxiv.org/abs/2407.02646',
+		note: 'Daking Rai et al., 2024. A task-based guide to methods, evaluation, and findings for newcomers.'
+	}
+];
+
+// Newest first.
+export const interpretabilitySurveys = [
+	{
+		title:
+			'Sparse Autoencoders for Mechanistic Interpretability in NLP: A Critical Survey of Recoverability, Interpretability, and Utility',
+		url: 'https://arxiv.org/abs/2610.20139',
+		note: 'Salima Lamsiyah et al., October 2026. Reviews 138 studies and compares evidence for and against sparse autoencoders.'
+	},
+	{
+		title:
+			'World Model Interpretability: From Decoding Representations to Understanding Latent Worlds',
+		url: 'https://arxiv.org/abs/2610.25296',
+		note: 'Jize Wang et al., October 2026. A perspective paper on moving from decoding latent states to testing how they drive prediction.'
+	},
+	{
+		title:
+			'Towards Intrinsic Interpretability of Large Language Models: A Survey of Design Principles and Architectures',
+		url: 'https://arxiv.org/abs/2604.16042',
+		note: 'Yutong Gao et al., April 2026. Five ways to build transparency into language models.'
+	},
+	{
+		title: 'A Mechanistic View on Video Generation as World Models: State and Dynamics',
+		url: 'https://arxiv.org/abs/2601.17067',
+		note: 'Luozhou Wang et al., January 2026. How video models build state and model dynamics; more about architecture than interpretability.'
+	},
+	{
+		title:
+			'Locate, Steer, and Improve: A Practical Survey of Actionable Mechanistic Interpretability in Large Language Models',
+		url: 'https://arxiv.org/abs/2601.14004',
+		note: 'Hengyuan Zhang et al., January 2026. Methods for locating mechanisms and using them to change models.'
+	},
+	{
+		title:
+			'Towards a Mechanistic Understanding of Large Reasoning Models: A Survey of Training, Inference, and Failures',
+		url: 'https://arxiv.org/abs/2601.19928',
+		note: 'Yi Hu et al., January 2026. Training dynamics, reasoning mechanisms, and unintended behavior.'
+	},
+	{
+		title: 'A Review of Developmental Interpretability in Large Language Models',
+		url: 'https://arxiv.org/abs/2508.15841',
+		note: 'Ihor Kendiukhov, August 2025. How circuits, knowledge, and abilities form during training.'
+	},
+	{
+		title: 'A Survey on Interpretability in Visual Recognition',
+		url: 'https://arxiv.org/abs/2507.11099',
+		note: 'Qiyang Wan et al., July 2025. Explanation methods and evaluation for visual recognition models.'
+	},
+	{
+		title:
+			'A Survey on Sparse Autoencoders: Interpreting the Internal Mechanisms of Large Language Models',
+		url: 'https://arxiv.org/abs/2503.05613',
+		note: 'Dong Shu et al., March 2025. Architectures, training, feature explanation, and evaluation.'
+	},
+	{
+		title: 'Representation Engineering for Large-Language Models: Survey and Research Challenges',
+		url: 'https://arxiv.org/abs/2502.17601',
+		note: 'Lukasz Bartoszcze et al., February 2025. Reading and editing concept representations, with their risks.'
+	},
+	{
+		title: 'A Survey on Mechanistic Interpretability for Multi-Modal Foundation Models',
+		url: 'https://arxiv.org/abs/2502.17516',
+		note: 'Zihao Lin et al., February 2025. From language-model methods to vision-language and text-to-image models.'
 	},
 	{
 		title: 'Open Problems in Mechanistic Interpretability',
 		url: 'https://arxiv.org/abs/2501.16496',
-		note: 'Lee Sharkey et al. Limits of current methods and open research questions.'
+		note: 'Lee Sharkey et al., January 2025. Limits of current methods and open research questions.'
+	},
+	{
+		title:
+			'The Quest for the Right Mediator: Surveying Mechanistic Interpretability Through the Lens of Causal Mediation Analysis',
+		url: 'https://arxiv.org/abs/2408.01416',
+		note: 'Aaron Mueller et al., August 2024. Organizes the field by the causal units that each method studies.'
+	},
+	{
+		title: 'Mechanistic Interpretability for AI Safety: A Review',
+		url: 'https://arxiv.org/abs/2404.14082',
+		note: 'Leonard Bereska and Efstratios Gavves, April 2024. Core concepts, causal methods, and links to AI safety.'
 	}
 ];
