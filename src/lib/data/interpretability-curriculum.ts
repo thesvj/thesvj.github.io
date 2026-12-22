@@ -129,41 +129,59 @@ export const interpretabilityCurriculum: StudyStage[] = [
 		]
 	},
 	{
-		id: 'language',
-		title: 'Inside language models',
+		id: 'representations',
+		title: 'Representations and steering in language models',
 		level: 'Further study',
-		before: 'Transformer language models, probing, patching, and activation directions.',
-		goal: 'Factual memory, linear and curved representations, steering directions, world state, belief tracking, reasoning faithfulness, and natural-language readouts.',
+		before:
+			'Transformer language models, linear probes, activation patching, and cosine similarity.',
+		goal: 'Concepts as directions, task vectors, unsupervised truth probes, and control by adding or removing a direction.',
+		checkpoint:
+			'Extract one direction from paired prompts, then report its effect on the target behavior and on unrelated text.',
+		readings: [
+			'linear-representation',
+			'function-vectors',
+			'ccs',
+			'repe',
+			'refusal-direction',
+			'persona-vectors'
+		],
+		core: ['linear-representation', 'repe', 'refusal-direction']
+	},
+	{
+		id: 'mechanisms',
+		title: 'Mechanisms and world state in language models',
+		level: 'Further study',
+		before: 'Circuits, causal methods, sparse features, and linear representations.',
+		goal: 'Factual memory, tracked state, belief tracking, geometric computation, and case studies in a large model.',
 		checkpoint:
 			'Decode a state that changes during a short text, edit it once, and check every answer that should change.',
 		readings: [
 			'rnn-cells',
 			'ffn-memories',
-			'linear-representation',
-			'neuron-explanations',
-			'ccs',
 			'othello-gpt',
 			'othello-linear',
-			'function-vectors',
-			'repe',
-			'refusal-direction',
-			'persona-vectors',
-			'llm-biology',
 			'lookbacks',
-			'counting-manifolds',
+			'llm-biology',
+			'counting-manifolds'
+		],
+		core: ['othello-gpt', 'lookbacks', 'llm-biology']
+	},
+	{
+		id: 'self-explanation',
+		title: 'Explanations written by models',
+		level: 'Further study',
+		before: 'Language-model prompting, activation patching, and correlation.',
+		goal: 'Automated labels for neurons, faithfulness of written reasoning, and natural-language readouts of activations.',
+		checkpoint:
+			'Take one explanation written by a model, derive a prediction from it, and test that prediction by intervention.',
+		readings: [
+			'neuron-explanations',
 			'unfaithful-cot',
 			'cot-faithfulness',
 			'natural-language-autoencoders',
 			'global-workspace'
 		],
-		core: [
-			'linear-representation',
-			'othello-gpt',
-			'repe',
-			'refusal-direction',
-			'llm-biology',
-			'cot-faithfulness'
-		]
+		core: ['neuron-explanations', 'cot-faithfulness', 'natural-language-autoencoders']
 	},
 	{
 		id: 'training',
@@ -261,16 +279,7 @@ export const interpretabilityCurriculum: StudyStage[] = [
 			'video-physics-attention',
 			'rollout-faith'
 		],
-		core: [
-			'vtcd',
-			'physical-law',
-			'video-attention',
-			'difftrack',
-			'video-physics-emergence',
-			'motion-maps',
-			'invisible-physics',
-			'rollout-faith'
-		]
+		core: ['physical-law', 'vtcd', 'video-attention', 'difftrack', 'video-physics-emergence']
 	}
 ];
 export const interpretabilityPreparation = [

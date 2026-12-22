@@ -155,7 +155,8 @@
 	<section class="coverage" aria-label="Coverage and review date">
 		<div>
 			<p class="eyebrow">
-				Reviewed <time datetime={data.timeline.reviewedAt}
+				{data.timeline.dateLabel ?? 'Reviewed'}
+				<time datetime={data.timeline.reviewedAt}
 					>{new Date(data.timeline.reviewedAt + 'T00:00:00Z').toLocaleDateString('en-GB', {
 						day: 'numeric',
 						month: 'long',
@@ -334,7 +335,11 @@
 									</p>{/if}
 								<p class="contribution">{entry.contribution}</p>
 								<div class="impact">
-									<h3>Impact</h3>
+									<h3>
+										{entry.year >= (data.timeline.findingsFrom ?? Infinity)
+											? 'Main finding'
+											: 'Impact'}
+									</h3>
 									<p>{entry.impact}</p>
 								</div>
 								<a class="source" href={entry.url} target="_blank" rel="noreferrer noopener"

@@ -7,6 +7,8 @@ export const interpretabilityTimeline: Timeline = {
 	description:
 		'Works on understanding what neural networks represent and compute, from vision and language models to image and video generation.',
 	reviewedAt: '2026-12-22',
+	dateLabel: 'Updated',
+	findingsFrom: 2026,
 	scope:
 		'Selected research from 2013–2026: explanation goals, interpretable models, visual explanations, probing, causal methods, circuits, sparse features, training dynamics, language and vision models, image diffusion, and video models. Years refer to the first public version.',
 	entries: [
@@ -25,7 +27,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Occlude patches of an image one at a time and map how the class score of a small CNN changes.',
 			caveat:
-				'A visualization shows what is consistent with an activation, not proof of what the network uses for its decision.'
+				'Each picture is rebuilt from a single activation, so it misses what units do together. The patterns come from real validation images and are not samples from the model.'
 		},
 		{
 			id: 'saliency-maps',
@@ -77,7 +79,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Apply a basic propagation rule to a two-layer ReLU network and check that relevance is conserved at each layer.',
 			caveat:
-				'Different propagation rules give different maps, and conservation alone does not make a map faithful.'
+				'The basic rule can give unbounded relevance when activations are near zero. The stabilized version fixes this but absorbs some relevance, so conservation is only approximate.'
 		},
 		{
 			id: 'lime',
@@ -127,7 +129,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Implement Grad-CAM with one forward hook and one backward hook, then compare maps for two classes on the same image.',
 			caveat:
-				'The map has the low resolution of the chosen layer, and a plausible heatmap is not evidence of a faithful explanation.'
+				'Maps have only the resolution of the chosen layer, and the authors show ResNet layers where the method fails to localize the category.'
 		},
 		{
 			id: 'rigorous-science',
@@ -161,7 +163,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Check numerically that attributions sum to the difference between the output at the input and at the baseline.',
 			caveat:
-				'Results depend on the baseline and path. Satisfying the axioms does not make an attribution causal.'
+				'The user must choose the baseline, and a black image is a poor one for dark objects. Scores are given per feature, so interactions between features stay hidden.'
 		},
 		{
 			id: 'influence-functions',
@@ -298,7 +300,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Randomize a trained CNN from the top layer down and measure how similar its saliency maps remain.',
 			caveat:
-				'Passing these tests is necessary for some uses but does not establish that a map is a correct explanation.'
+				'The tests can rule out unsuitable methods, but they give no score for how good the remaining ones are.'
 		},
 		{
 			id: 'gan-dissection',
@@ -367,7 +369,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Compute linear CKA between all layers of two small networks trained from different seeds and draw the heatmap.',
 			caveat:
-				'A high score shows similar geometry on the chosen data. It does not show that two networks use the same mechanism.'
+				'Scores depend on the chosen examples and can be dominated by a few large principal components.'
 		},
 		{
 			id: 'structural-probe',
@@ -384,7 +386,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Build a parse tree for one sentence, compute word distances, and compare them with distances learned from hidden states.',
 			caveat:
-				'The probe is trained with tree supervision, and success does not show that the model uses this geometry for prediction.'
+				'The distance probe recovers undirected trees, so edge direction needs a separate depth probe. Both are trained on annotated parse trees.'
 		},
 		{
 			id: 'control-tasks',
@@ -469,7 +471,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Decode every layer of GPT-2 on one sentence and mark where the final prediction first appears.',
 			caveat:
-				'Intermediate layers need not use the same coordinates as the final layer, so unclear output does not mean missing information.',
+				'It is less reliable in early layers and in some model families, where intermediate states do not line up with the final decoder.',
 			sourceType: 'Blog post'
 		},
 		{
@@ -639,7 +641,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Aggregate the maps for one noun over layers and timesteps, then compare the result with a segmentation mask.',
 			caveat:
-				'Good overlap with an object does not by itself show that the attention caused the object to appear.'
+				'Maps were checked with noun segmentation and human ratings on Stable Diffusion. Verbs and adjectives have no ground-truth mask to compare against.'
 		},
 		{
 			id: 'h-space',
@@ -674,7 +676,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Train a small model on a simpler game, probe for the board, then edit one square and check whether the legal moves change.',
 			caveat:
-				'The result comes from a small synthetic world. It does not establish that general language models keep complete world models.'
+				'Othello has fixed rules and a fully known state. The authors leave more complex games for future work.'
 		},
 		{
 			id: 'ioi',
@@ -812,7 +814,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Write an explanation for one neuron, predict its activation on unseen text, and compute the correlation.',
 			caveat:
-				'Many neurons have no short accurate explanation, and matching activations does not show what a neuron causes.',
+				'Most explanations scored poorly. The method looks for short descriptions, which many neurons may not have.',
 			sourceType: 'Technical report'
 		},
 		{
@@ -830,7 +832,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Match ten labelled points between two images at several layers and noise levels, and tabulate the error.',
 			caveat:
-				'Useful features show that information is available. They do not show how the model uses it when generating.'
+				'The authors show matching failures when a key point is ambiguous or when viewpoint and appearance change too much.'
 		},
 		{
 			id: 'ldm-scene',
@@ -864,7 +866,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Insert one arithmetic mistake into a reasoning chain and record how often the final answer follows the mistake.',
 			caveat:
-				'If the answer depends on the text, that is evidence of use, but it does not show that the text gives the full reason.'
+				'The authors note that they cannot observe the model’s real reasoning, so the tests can expose unfaithful cases but cannot confirm faithful ones.'
 		},
 		{
 			id: 'hydra-effect',
@@ -1158,7 +1160,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Embed matched images and captions with separate models and compare nearest-neighbor overlap with shuffled pairs.',
 			caveat:
-				'This is a hypothesis with counterexamples discussed by the authors. Similar distances do not establish shared mechanisms.'
+				'The authors discuss counterexamples, such as information that exists in only one modality. Measured alignment between vision and language models was still low, at about 0.16 out of 1.'
 		},
 		{
 			id: 'scaling-monosemanticity',
@@ -1175,7 +1177,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Choose a feature in an open autoencoder and test its description on examples written to break it.',
 			caveat:
-				'The dictionary is incomplete, and a feature related to a harmful topic does not show that the model will act harmfully.'
+				'Training used text without chat-formatted data, and the authors point out that there is no ground-truth objective for judging features.'
 		},
 		{
 			id: 'topk-sae',
@@ -1209,7 +1211,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Compute a difference-in-means direction for a harmless style attribute, then test it by adding and by removing it.',
 			caveat:
-				'The result covers the studied chat models. One effective direction does not mean the whole behavior is one-dimensional.'
+				'The authors call this an existence proof. Their extraction method relies on heuristics, and the result may not carry over to larger or proprietary models.'
 		},
 		{
 			id: 'transcoders',
@@ -1383,7 +1385,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Make paired toy clips with a possible and an impossible event, then compare a predictor’s error on each pair.',
 			caveat:
-				'Surprise is a behavioral measure. It does not show how object permanence or other properties are represented.'
+				'Results are close to chance for interactions such as collisions and solidity. The authors point to training data and frame rate as likely reasons.'
 		},
 		{
 			id: 'sae-probing',
@@ -1435,7 +1437,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Pick one case study and list which claims rest on the graph alone and which are supported by an intervention.',
 			caveat:
-				'These are selected examples. They do not show that the same mechanism is used on every prompt.'
+				'The authors report satisfying insight for only about a quarter of the prompts they tried, and call the chosen cases a biased sample.'
 		},
 		{
 			id: 'video-attention',
@@ -1585,7 +1587,7 @@ export const interpretabilityTimeline: Timeline = {
 			contribution:
 				'Built per-frame saliency maps for text concepts and selected motion features that show when and where a motion occurs.',
 			impact:
-				'Extended concept localization in diffusion transformers from objects to motion words, without gradients or parameter updates.',
+				'The maps localize motion in both space and time, and also work for zero-shot video segmentation, without gradients or parameter updates.',
 			exercise:
 				'Generate a clip with one moving and one still object, then check whether the motion word’s map follows only the moving one.',
 			caveat:
@@ -1603,11 +1605,11 @@ export const interpretabilityTimeline: Timeline = {
 			contribution:
 				'Jointly trained one model to describe an activation in words and another to reconstruct the activation from that description.',
 			impact:
-				'Used reconstruction to train readable explanations without labels, and applied them to model auditing.',
+				'Explanations became more informative during training. In an audit of Claude Opus 4.6, they showed cases where the model believed it was being tested but did not say so.',
 			exercise:
 				'Write a short description of a toy activation, give it to a separate decoder, and measure how much is recovered.',
 			caveat:
-				'Good reconstruction does not guarantee that every sentence of an explanation is true. The authors corroborate audit findings with independent methods.'
+				'Explanations can contain false claims about the input, and the method cannot tell which part of an activation produced a given statement.'
 		},
 		{
 			id: 'invisible-physics',
@@ -1624,7 +1626,7 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Probe a toy video generator for valid and invalid motion, with its input latents as a baseline.',
 			caveat:
-				'Decodability does not show that generation uses the signal, and approximate inversion can add errors.',
+				'Results depend on how accurately sampling is inverted: a better solver raised probe accuracy. The linear probes do not test causal use.',
 			sourceType: 'Research preprint'
 		},
 		{
@@ -1638,7 +1640,7 @@ export const interpretabilityTimeline: Timeline = {
 			contribution:
 				'Trained timestep-conditioned transcoders for FLUX.1 [schnell] and built attribution graphs over text and image features.',
 			impact:
-				'Brought transcoder-based circuit tracing to multimodal diffusion transformers and tested explanations of generation errors by intervention.',
+				'The graphs recover a shift from prompt-driven to image-driven computation during denoising. Features chosen from a graph fixed a color error more often than the target feature alone.',
 			exercise:
 				'Choose features for a color error by graph attribution and by co-activation, then compare interventions at an equal feature budget.',
 			caveat:
@@ -1656,7 +1658,7 @@ export const interpretabilityTimeline: Timeline = {
 			contribution:
 				'Evaluated sparse autoencoder features for object erasure and found that direct latent edits often create out-of-distribution activations and artifacts.',
 			impact:
-				'Separated two claims that are often joined: a feature can detect a concept well without being a good control.',
+				'Using the features only to find an object, then replacing those patches, erased it more cleanly than editing the features directly.',
 			exercise:
 				'Measure activation norms before and after a feature edit, then compare with replacing the same patches by natural ones.',
 			caveat:
@@ -1674,7 +1676,7 @@ export const interpretabilityTimeline: Timeline = {
 			contribution:
 				'Identified a small set of internal representations that Claude can report, control, and use for flexible reasoning.',
 			impact:
-				'Separated concepts a model is ready to express from the larger amount of processing beneath them.',
+				'Claude can report and deliberately use a small part of its internal representations, while a much larger amount of processing runs automatically.',
 			exercise:
 				'List the intermediate concepts needed for a two-step question and design an intervention that tests one of them.',
 			caveat:
@@ -1691,11 +1693,11 @@ export const interpretabilityTimeline: Timeline = {
 			contribution:
 				'Identified separate attention heads specialized for motion and for spatial structure in video diffusion transformers.',
 			impact:
-				'Used head-level analysis to transfer motion between videos without changing model parameters.',
+				'Choosing heads by their role allowed motion to be transferred between videos without changing any parameters.',
 			exercise:
 				'Score heads on clips with the same motion but different objects, then ablate the best head and a random one.',
 			caveat:
-				'Specialization is measured for motion transfer and does not imply that a head has only one function.',
+				'The authors report that fine, non-rigid motion such as mouth shapes remains difficult, because motion is measured between patches.',
 			sourceType: 'Research preprint'
 		},
 		{
@@ -1710,7 +1712,7 @@ export const interpretabilityTimeline: Timeline = {
 			contribution:
 				'Compared matched attention-only models and found a bidirectional induction circuit in masked diffusion language models.',
 			impact:
-				'Tested how a known language circuit changes when generation works by denoising instead of left to right.',
+				'With only left context, the diffusion model was no better at induction than its autoregressive counterpart. With both sides visible, it was stronger.',
 			exercise:
 				'Mask one token in a repeated sequence and compare induction with left context only and with both sides visible.',
 			caveat:
@@ -1729,7 +1731,7 @@ export const interpretabilityTimeline: Timeline = {
 			contribution:
 				'Studied how motion trajectories form early in denoising, identified heads that drive motion planning, and linked failures to spatial attention decay from rotary position embeddings.',
 			impact:
-				'Moved from measuring physics errors towards an internal explanation, with a frequency-scaling change as a test.',
+				'Attention falls off too quickly with distance, so objects settle early in implausible positions. Rescaling the position embedding during denoising improved physical plausibility.',
 			exercise:
 				'Plot attention against spatial distance for several rotary frequency scales in a toy attention layer.',
 			caveat:
@@ -1747,7 +1749,7 @@ export const interpretabilityTimeline: Timeline = {
 			contribution:
 				'Measured whether an internal correction in a world model still improves later predictions after the editing stops.',
 			impact:
-				'Separated changing the current output from changing a state that persists, and located the carriers of lasting effects in three models.',
+				'Copying in activations from the real observation improved later predictions in all nine model-task pairs, but the gain shrank with time in five of them.',
 			exercise:
 				'Edit the hidden position in a toy recurrent world model once and plot the effect over the next twenty steps.',
 			caveat:
@@ -1783,7 +1785,7 @@ export const interpretabilityTimeline: Timeline = {
 			contribution:
 				'Characterized 150 sparse autoencoders across two diffusion transformer families and linked features to visual evidence and masked interventions.',
 			impact:
-				'Showed that high reconstruction quality can coexist with poor dictionary use, and tested interpretation and control separately.',
+				'High reconstruction quality can coexist with poor use of the dictionary and limited visual evidence for its features.',
 			exercise:
 				'Choose a feature from its top image patches, then steer it at five strengths in one region with a fixed seed.',
 			caveat:
@@ -1801,7 +1803,7 @@ export const interpretabilityTimeline: Timeline = {
 			contribution:
 				'Trained a model to answer open-ended questions about diffusion activations during generation.',
 			impact:
-				'Brought activation question answering from language models to images, and used it for steering and component attribution.',
+				'The trained reader described the final image from early denoising activations, and helped locate the components behind chosen visual attributes.',
 			exercise:
 				'Ask about object, color, and layout at several denoising steps and score the answers against the final image.',
 			caveat:

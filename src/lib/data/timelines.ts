@@ -21,6 +21,10 @@ export type TimelineEntry = {
 };
 export type Timeline = {
 	reviewedAt: string;
+	// Replaces "Reviewed" beside the date.
+	dateLabel?: string;
+	// Entries from this year on are too new to have a known impact, so show "Main finding" instead.
+	findingsFrom?: number;
 	scope: string;
 	slug: string;
 	title: string;
