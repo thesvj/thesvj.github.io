@@ -8,7 +8,7 @@ export const interpretabilityTimeline: Timeline = {
 		'Works on understanding what neural networks represent and compute, from vision and language models to image and video generation.',
 	reviewedAt: '2026-12-22',
 	scope:
-		'Selected research from 2013–2026: visual explanations, probing, causal methods, circuits, sparse features, language and vision models, image diffusion, and video models. Years refer to the first public version.',
+		'Selected research from 2013–2026: explanation goals, interpretable models, visual explanations, probing, causal methods, circuits, sparse features, training dynamics, language and vision models, image diffusion, and video models. Years refer to the first public version.',
 	entries: [
 		{
 			id: 'zeiler-fergus',
@@ -130,6 +130,23 @@ export const interpretabilityTimeline: Timeline = {
 				'The map has the low resolution of the chosen layer, and a plausible heatmap is not evidence of a faithful explanation.'
 		},
 		{
+			id: 'rigorous-science',
+			year: 2017,
+			label: 'What interpretability should mean',
+			theme: 'Explanation goals & design',
+			authors: 'Finale Doshi-Velez & Been Kim',
+			title: 'Towards a Rigorous Science of Interpretable Machine Learning',
+			url: 'https://arxiv.org/abs/1702.08608',
+			contribution:
+				'Defined interpretability, described when it is needed, and proposed a taxonomy of ways to evaluate it.',
+			impact:
+				'Asked researchers to test explanations against a stated purpose instead of assuming that they are useful.',
+			exercise:
+				'Take one explanation method and write down its user, their task, and a measurement that could show it failing.',
+			caveat:
+				'This is a position paper. It gives a framework for evaluation, not a single accepted definition or metric.'
+		},
+		{
 			id: 'integrated-gradients',
 			year: 2017,
 			label: 'Integrated gradients',
@@ -145,6 +162,23 @@ export const interpretabilityTimeline: Timeline = {
 				'Check numerically that attributions sum to the difference between the output at the input and at the baseline.',
 			caveat:
 				'Results depend on the baseline and path. Satisfying the axioms does not make an attribution causal.'
+		},
+		{
+			id: 'influence-functions',
+			year: 2017,
+			label: 'Influence functions',
+			theme: 'Training data & dynamics',
+			authors: 'Pang Wei Koh & Percy Liang',
+			title: 'Understanding Black-box Predictions via Influence Functions',
+			url: 'https://arxiv.org/abs/1703.04730',
+			contribution:
+				'Estimated how a prediction would change if a training example were given more or less weight, using gradients and Hessian-vector products.',
+			impact:
+				'Extended explanation from input features to the training data that shaped a prediction.',
+			exercise:
+				'Compute influence for logistic regression, then remove the top examples, retrain, and compare the real change.',
+			caveat:
+				'The theory assumes a well-behaved optimum. Estimates can be unreliable for deep non-convex networks.'
 		},
 		{
 			id: 'network-dissection',
@@ -179,6 +213,23 @@ export const interpretabilityTimeline: Timeline = {
 				'Compute exact Shapley values for a three-feature function and compare them with a sampled estimate.',
 			caveat:
 				'Results depend on how missing features are represented. Correlated features make the values harder to interpret.'
+		},
+		{
+			id: 'counterfactual-explanations',
+			year: 2017,
+			label: 'Counterfactual explanations',
+			theme: 'Explanation goals & design',
+			authors: 'Sandra Wachter, Brent Mittelstadt & Chris Russell',
+			title:
+				'Counterfactual Explanations without Opening the Black Box: Automated Decisions and the GDPR',
+			url: 'https://arxiv.org/abs/1711.00399',
+			contribution:
+				'Proposed explaining a decision by the smallest change to the input that would have produced the desired outcome.',
+			impact: 'Focused explanation on what an affected person can understand, contest, or change.',
+			exercise:
+				'Find the nearest input that flips a two-feature classifier, then repeat with one feature that is not allowed to change.',
+			caveat:
+				'Many counterfactuals can exist, some may be impossible in practice, and they do not describe the internal mechanism.'
 		},
 		{
 			id: 'feature-visualization',
@@ -216,6 +267,23 @@ export const interpretabilityTimeline: Timeline = {
 				'The answer depends on the chosen concept examples, the layer, and whether the concept is close to linear.'
 		},
 		{
+			id: 'protopnet',
+			year: 2018,
+			label: 'Prototype networks',
+			theme: 'Explanation goals & design',
+			authors: 'Chaofan Chen et al.',
+			title: 'This Looks Like That: Deep Learning for Interpretable Image Recognition',
+			url: 'https://arxiv.org/abs/1806.10574',
+			contribution:
+				'Built a classifier that compares image parts with learned prototypes and combines that evidence into a prediction.',
+			impact:
+				'Showed one way to make explanation part of the model’s own computation, with accuracy comparable to a similar standard network.',
+			exercise:
+				'Train a prototype layer on a small image dataset and show the closest training patch for each prototype.',
+			caveat:
+				'Similarity in feature space may not match what a person sees as similar, so prototype images can still mislead.'
+		},
+		{
 			id: 'sanity-checks',
 			year: 2018,
 			label: 'Sanity checks for saliency maps',
@@ -250,6 +318,24 @@ export const interpretabilityTimeline: Timeline = {
 				'Concept matching depends on a segmentation model, and the results concern convolutional GANs.'
 		},
 		{
+			id: 'interpretable-by-design',
+			year: 2018,
+			label: 'Interpretable models by design',
+			theme: 'Explanation goals & design',
+			authors: 'Cynthia Rudin',
+			title:
+				'Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead',
+			url: 'https://arxiv.org/abs/1811.10154',
+			contribution:
+				'Argued that high-stakes decisions should use inherently interpretable models instead of later explanations of black boxes.',
+			impact:
+				'Made the difference between explaining a model and using an understandable model a central question in the field.',
+			exercise:
+				'Compare a small rule list with a boosted-tree model on tabular data, reporting both accuracy and rule length.',
+			caveat:
+				'This is an argument supported by examples. For raw images, audio, and text, equally accurate interpretable models can be hard to build.'
+		},
+		{
 			id: 'attention-not-explanation',
 			year: 2019,
 			label: 'Attention as explanation',
@@ -265,6 +351,40 @@ export const interpretabilityTimeline: Timeline = {
 				'Permute the attention weights of a small text classifier and record how much the output changes.',
 			caveat:
 				'The experiments cover standard attention modules in the NLP models of that time. A 2019 reply, “Attention is not not Explanation”, disputes parts of the setup.'
+		},
+		{
+			id: 'cka',
+			year: 2019,
+			label: 'Centered kernel alignment',
+			theme: 'Representation comparison',
+			authors: 'Simon Kornblith, Mohammad Norouzi, Honglak Lee & Geoffrey Hinton',
+			title: 'Similarity of Neural Network Representations Revisited',
+			url: 'https://arxiv.org/abs/1905.00414',
+			contribution:
+				'Compared representations through similarities between examples and introduced centered kernel alignment as an index.',
+			impact:
+				'Gave a practical way to compare layers and separately trained networks, even when their neurons do not correspond.',
+			exercise:
+				'Compute linear CKA between all layers of two small networks trained from different seeds and draw the heatmap.',
+			caveat:
+				'A high score shows similar geometry on the chosen data. It does not show that two networks use the same mechanism.'
+		},
+		{
+			id: 'structural-probe',
+			year: 2019,
+			label: 'Structural probe for syntax',
+			theme: 'Probing & attribution',
+			authors: 'John Hewitt & Christopher D. Manning',
+			title: 'A Structural Probe for Finding Syntax in Word Representations',
+			url: 'https://aclanthology.org/N19-1419/',
+			contribution:
+				'Tested whether a linear transformation of word representations gives distances that match distances in a syntax tree.',
+			impact:
+				'Moved probing from separate labels to whole structures and found evidence of syntax trees in ELMo and BERT.',
+			exercise:
+				'Build a parse tree for one sentence, compute word distances, and compare them with distances learned from hidden states.',
+			caveat:
+				'The probe is trained with tree supervision, and success does not show that the model uses this geometry for prediction.'
 		},
 		{
 			id: 'control-tasks',
@@ -316,6 +436,23 @@ export const interpretabilityTimeline: Timeline = {
 				'Estimate direct and indirect effects for one attention head using pairs of prompts that differ in a single word.',
 			caveat:
 				'The case study covers binary gender bias in pretrained models, and effects of separate components need not add up.'
+		},
+		{
+			id: 'concept-bottleneck',
+			year: 2020,
+			label: 'Concept bottleneck models',
+			theme: 'Explanation goals & design',
+			authors: 'Pang Wei Koh et al.',
+			title: 'Concept Bottleneck Models',
+			url: 'https://arxiv.org/abs/2007.04612',
+			contribution:
+				'Predicted human-labelled concepts first, then used only those concepts to predict the final label.',
+			impact:
+				'Allowed a person to correct a concept at test time and see how the final prediction changes.',
+			exercise:
+				'Train a bottleneck on synthetic shapes with color and size concepts, then correct one wrong concept at test time.',
+			caveat:
+				'The method needs concept labels during training, and learned concept scores can carry extra information that people do not notice.'
 		},
 		{
 			id: 'logit-lens',
@@ -558,6 +695,22 @@ export const interpretabilityTimeline: Timeline = {
 				'The circuit is specific to one task, one model, and one prompt distribution, and the authors report remaining gaps.'
 		},
 		{
+			id: 'ccs',
+			year: 2022,
+			label: 'Latent knowledge without labels',
+			theme: 'Language model internals',
+			authors: 'Collin Burns, Haotian Ye, Dan Klein & Jacob Steinhardt',
+			title: 'Discovering Latent Knowledge in Language Models Without Supervision',
+			url: 'https://arxiv.org/abs/2212.03827',
+			contribution:
+				'Found an activation direction that gives consistent answers to a statement and its negation, without using truth labels.',
+			impact: 'Opened a line of work on separating what a model represents from what it says.',
+			exercise:
+				'Fit the consistency objective on paired yes and no statements, then compare it with a supervised linear probe.',
+			caveat:
+				'Properties other than truth can also satisfy logical consistency, so the direction found needs independent tests.'
+		},
+		{
 			id: 'grokking-progress',
 			year: 2023,
 			label: 'Reverse-engineering grokking',
@@ -627,6 +780,42 @@ export const interpretabilityTimeline: Timeline = {
 				'The found circuit depends on the metric, dataset, and threshold. Explaining what the parts do still needs human analysis.'
 		},
 		{
+			id: 'unfaithful-cot',
+			year: 2023,
+			label: 'Unfaithful chain-of-thought',
+			theme: 'Language model internals',
+			authors: 'Miles Turpin, Julian Michael, Ethan Perez & Samuel R. Bowman',
+			title:
+				'Language Models Don’t Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting',
+			url: 'https://arxiv.org/abs/2305.04388',
+			contribution:
+				'Added biasing features to prompts and found that models often followed the bias without mentioning it in their reasoning.',
+			impact:
+				'Showed that readable reasoning can be a misleading account of why a model gave an answer.',
+			exercise:
+				'Reorder options so the correct answer is always A in the examples, then check whether the reasoning mentions the pattern.',
+			caveat:
+				'The tests used GPT-3.5 and Claude 1.0 with selected biases. Rates of unfaithfulness differ across models and tasks.'
+		},
+		{
+			id: 'neuron-explanations',
+			year: 2023,
+			label: 'Automated neuron explanations',
+			theme: 'Language model internals',
+			authors: 'Steven Bills et al.',
+			title: 'Language Models Can Explain Neurons in Language Models',
+			url: 'https://openaipublic.blob.core.windows.net/neuron-explainer/paper/index.html',
+			contribution:
+				'Used GPT-4 to write an explanation of a neuron, simulate its activations from that explanation, and score the match.',
+			impact:
+				'Introduced an explain, simulate, and score procedure that made it possible to label units at large scale.',
+			exercise:
+				'Write an explanation for one neuron, predict its activation on unseen text, and compute the correlation.',
+			caveat:
+				'Many neurons have no short accurate explanation, and matching activations does not show what a neuron causes.',
+			sourceType: 'Technical report'
+		},
+		{
 			id: 'dift',
 			year: 2023,
 			label: 'Correspondence in diffusion features',
@@ -661,6 +850,23 @@ export const interpretabilityTimeline: Timeline = {
 				'The evidence concerns simple depth and foreground structure, not a full 3D model of the scene.'
 		},
 		{
+			id: 'cot-faithfulness',
+			year: 2023,
+			label: 'Measuring chain-of-thought faithfulness',
+			theme: 'Language model internals',
+			authors: 'Tamera Lanham et al.',
+			title: 'Measuring Faithfulness in Chain-of-Thought Reasoning',
+			url: 'https://arxiv.org/abs/2307.13702',
+			contribution:
+				'Changed written reasoning by adding mistakes or paraphrasing it, then measured whether the final answer changed.',
+			impact:
+				'Turned faithfulness into an intervention test and found that dependence on written reasoning varies widely between tasks.',
+			exercise:
+				'Insert one arithmetic mistake into a reasoning chain and record how often the final answer follows the mistake.',
+			caveat:
+				'If the answer depends on the text, that is evidence of use, but it does not show that the text gives the full reason.'
+		},
+		{
 			id: 'hydra-effect',
 			year: 2023,
 			label: 'Self-repair after ablation',
@@ -691,6 +897,24 @@ export const interpretabilityTimeline: Timeline = {
 			exercise:
 				'Train linear probes with absolute and player-relative labels on the same activations and compare accuracy.',
 			caveat: 'The evidence comes from a synthetic game, where the true state is known exactly.'
+		},
+		{
+			id: 'syntax-acquisition',
+			year: 2023,
+			label: 'Sudden syntax acquisition',
+			theme: 'Training data & dynamics',
+			authors: 'Angelica Chen, Ravid Shwartz-Ziv, Kyunghyun Cho, Matthew L. Leavitt & Naomi Saphra',
+			title:
+				'Sudden Drops in the Loss: Syntax Acquisition, Phase Transitions, and Simplicity Bias in MLMs',
+			url: 'https://arxiv.org/abs/2309.07311',
+			contribution:
+				'Followed syntactic attention heads through pretraining and changed their formation to test their causal role.',
+			impact:
+				'Showed that studying training can answer questions that a finished model cannot, including which abilities depend on earlier structure.',
+			exercise:
+				'Save checkpoints of a small masked language model and plot loss beside one measure of syntactic attention.',
+			caveat:
+				'The case study concerns masked language models and one kind of attention structure. Other abilities may develop differently.'
 		},
 		{
 			id: 'sae-lm',
@@ -883,6 +1107,24 @@ export const interpretabilityTimeline: Timeline = {
 				'Clusters still need human interpretation, and similar-looking concepts in two models may be used differently.'
 		},
 		{
+			id: 'loss-degeneracy',
+			year: 2024,
+			label: 'Stagewise development in transformers',
+			theme: 'Training data & dynamics',
+			authors:
+				'Jesse Hoogland, George Wang, Matthew Farrugia-Roberts, Liam Carroll, Susan Wei & Daniel Murfet',
+			title: 'Loss Landscape Degeneracy and Stagewise Development in Transformers',
+			url: 'https://arxiv.org/abs/2402.02364',
+			contribution:
+				'Tracked the local learning coefficient during training and divided training into stages where loss-landscape geometry changes.',
+			impact:
+				'Linked ideas from singular learning theory to the formation of structure and behavior in transformers.',
+			exercise:
+				'Compare the loss surfaces of x² and x⁴ near zero, then explain why the flatter one has more low-loss parameters.',
+			caveat:
+				'The authors call the evidence suggestive. The coefficient must be estimated, and the experiments use small transformers.'
+		},
+		{
 			id: 'sparse-feature-circuits',
 			year: 2024,
 			label: 'Sparse feature circuits',
@@ -900,6 +1142,23 @@ export const interpretabilityTimeline: Timeline = {
 				'Rank features by estimated effect on one logit difference, then ablate the top features to check the estimate.',
 			caveat:
 				'Circuits inherit autoencoder errors, and fast linear estimates of effects can disagree with real interventions.'
+		},
+		{
+			id: 'platonic-representation',
+			year: 2024,
+			label: 'Platonic representation hypothesis',
+			theme: 'Representation comparison',
+			authors: 'Minyoung Huh, Brian Cheung, Tongzhou Wang & Phillip Isola',
+			title: 'The Platonic Representation Hypothesis',
+			url: 'https://arxiv.org/abs/2405.07987',
+			contribution:
+				'Argued that representations in different networks and modalities are becoming more alike as models grow.',
+			impact:
+				'Raised the question of whether vision and language models approach a shared statistical model of the world.',
+			exercise:
+				'Embed matched images and captions with separate models and compare nearest-neighbor overlap with shuffled pairs.',
+			caveat:
+				'This is a hypothesis with counterexamples discussed by the authors. Similar distances do not establish shared mechanisms.'
 		},
 		{
 			id: 'scaling-monosemanticity',

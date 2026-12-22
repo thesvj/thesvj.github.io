@@ -80,7 +80,10 @@
 		'Language model internals': 'var(--accent-blue)',
 		'Vision & multimodal models': 'var(--accent-teal)',
 		'Image diffusion': 'var(--accent-coral)',
-		'Video models': 'var(--accent-purple)'
+		'Video models': 'var(--accent-purple)',
+		'Explanation goals & design': 'var(--accent-teal)',
+		'Training data & dynamics': 'var(--accent-amber)',
+		'Representation comparison': 'var(--accent-blue)'
 	};
 	let themes = $derived([...new Set(data.timeline.entries.map((entry) => entry.theme))]);
 	let visible = $derived(

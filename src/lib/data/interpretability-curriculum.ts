@@ -1,6 +1,23 @@
 import type { StudyStage } from './ml-curriculum';
 export const interpretabilityCurriculum: StudyStage[] = [
 	{
+		id: 'goals',
+		title: 'Explanation goals and interpretable models',
+		level: 'Foundations',
+		before: 'Supervised learning, model evaluation, and basic neural networks.',
+		goal: 'What an explanation is for, how to test it, counterfactuals, and models that are understandable by construction.',
+		checkpoint:
+			'Choose one decision task and compare an interpretable model with a black box plus an explanation.',
+		readings: [
+			'rigorous-science',
+			'counterfactual-explanations',
+			'interpretable-by-design',
+			'protopnet',
+			'concept-bottleneck'
+		],
+		core: ['rigorous-science', 'interpretable-by-design', 'concept-bottleneck']
+	},
+	{
 		id: 'visual',
 		title: 'Visual explanations',
 		level: 'Foundations',
@@ -35,6 +52,7 @@ export const interpretabilityCurriculum: StudyStage[] = [
 			'linear-probes',
 			'integrated-gradients',
 			'attention-not-explanation',
+			'structural-probe',
 			'control-tasks',
 			'logit-lens',
 			'tuned-lens',
@@ -115,13 +133,15 @@ export const interpretabilityCurriculum: StudyStage[] = [
 		title: 'Inside language models',
 		level: 'Further study',
 		before: 'Transformer language models, probing, patching, and activation directions.',
-		goal: 'Factual memory, linear and curved representations, steering directions, world state, belief tracking, and natural-language readouts.',
+		goal: 'Factual memory, linear and curved representations, steering directions, world state, belief tracking, reasoning faithfulness, and natural-language readouts.',
 		checkpoint:
 			'Decode a state that changes during a short text, edit it once, and check every answer that should change.',
 		readings: [
 			'rnn-cells',
 			'ffn-memories',
 			'linear-representation',
+			'neuron-explanations',
+			'ccs',
 			'othello-gpt',
 			'othello-linear',
 			'function-vectors',
@@ -131,10 +151,36 @@ export const interpretabilityCurriculum: StudyStage[] = [
 			'llm-biology',
 			'lookbacks',
 			'counting-manifolds',
+			'unfaithful-cot',
+			'cot-faithfulness',
 			'natural-language-autoencoders',
 			'global-workspace'
 		],
-		core: ['linear-representation', 'othello-gpt', 'repe', 'refusal-direction', 'llm-biology']
+		core: [
+			'linear-representation',
+			'othello-gpt',
+			'repe',
+			'refusal-direction',
+			'llm-biology',
+			'cot-faithfulness'
+		]
+	},
+	{
+		id: 'training',
+		title: 'Training data, development, and shared representations',
+		level: 'Further study',
+		before: 'Gradient-based training, Hessians, probing, and representation similarity.',
+		goal: 'Which data shaped a behavior, how structure forms during training, and whether different networks learn similar representations.',
+		checkpoint:
+			'Train two small models from different seeds, compare their layers with CKA, and find when a chosen ability appears.',
+		readings: [
+			'influence-functions',
+			'syntax-acquisition',
+			'loss-degeneracy',
+			'cka',
+			'platonic-representation'
+		],
+		core: ['influence-functions', 'syntax-acquisition', 'cka', 'platonic-representation']
 	},
 	{
 		id: 'vision',
